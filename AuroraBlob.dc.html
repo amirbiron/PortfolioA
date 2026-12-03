@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>בלוב אורורה בתלת-ממד</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<link rel="stylesheet" href="./assets/1b3576f427aaeced93d36076edcf6bea.css">
+<script src="./assets/e8e8e00f00fa55f92d94979ce79290c2.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>body{margin:0}</style>
+</helmet>
+<div style="display: {{st.display}}; min-height: {{st.minH}}; padding: {{st.pad}}; background: {{st.bg}}; box-sizing: border-box; align-content: center; justify-items: {{st.justify}}">
+<div class="fx" ref="{{setHost}}" style="position: relative; width: 100%; aspect-ratio: 1 / 1; color: #E9EEF2; font-family: 'IBM Plex Sans Hebrew', system-ui, sans-serif">
+<sc-if value="{{failed}}" hint-placeholder-val="{{ false }}">
+<div aria-hidden="true" style="position: absolute; inset: 6%; border-radius: 50%; background: radial-gradient(60% 60% at 40% 35%, rgba(46,196,174,.5), rgba(245,180,83,.14) 58%, transparent 74%)"></div>
+</sc-if>
+<canvas ref="{{setCanvas}}" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block"></canvas>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"motion":{"editor":"boolean","default":true},"$preview":{"width":560,"height":560}}'>
+class Component extends DCLogic {
+  state = { failed: false };
+  host = null;
+  canvas = null;
+  raf = 0;
+  visible = true;
+  setHost = (el) => { this.host = el; };
+  setCanvas = (el) => { this.canvas = el; };
+  motionOn() {
+    let reduce = false;
+    try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+    return this.props.motion !== false && !reduce;
+  }
+  componentDidMount() { this.init(); }
+  componentDidUpdate(prev) {
+    if (prev.motion !== this.props.motion && this.renderer) {
+      this.sync();
+      if (!this.motionOn()) this.frameStatic();
+    }
+  }
+  componentWillUnmount() { this.dispose(); }
+  init() {
+    const THREE = window.THREE;
+    if (!THREE || !this.host || !this.canvas) {
+      this.tries = (this.tries || 0) + 1;
+      if (this.tries < 30) { this.retry = setTimeout(() => this.init(), 100); return; }
+      this.setState({ failed: true });
+      return;
+    }
+    let renderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ canvas: this.canvas, alpha: true, antialias: true });
+    } catch (e) {
+      this.setState({ failed: true });
+      return;
+    }
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+    const scene = new THREE.Scene();
+    const cam = new THREE.PerspectiveCamera(42, 1, 0.1, 50);
+    cam.position.z = 4.2;
+    const geo = new THREE.IcosahedronGeometry(1.35, 20);
+    const base = geo.attributes.position.array.slice();
+    const mat = new THREE.MeshStandardMaterial({ color: 0xd3e6ec, roughness: 0.25, metalness: 0.1 });
+    const mesh = new THREE.Mesh(geo, mat);
+    scene.add(mesh);
+    const key = new THREE.DirectionalLight(0x2ec4ae, 2.2);
+    key.position.set(3, 2, 4);
+    const rim = new THREE.DirectionalLight(0xf5b453, 1.1);
+    rim.position.set(-4, -1, 2);
+    scene.add(key, rim, new THREE.AmbientLight(0x223041, 1.4));
+    this.renderer = renderer;
+    this.scene = scene;
+    this.cam = cam;
+    this.geo = geo;
+    this.base = base;
+    this.mat = mat;
+    this.mesh = mesh;
+    this.pointer = { x: 0, y: 0 };
+    this.vec = new THREE.Vector3();
+    this.resize();
+    this.ro = new ResizeObserver(() => this.resize());
+    this.ro.observe(this.host);
+    this.io = new IntersectionObserver((entries) => { this.visible = entries[0].isIntersecting; this.sync(); });
+    this.io.observe(this.host);
+    this.onVis = () => this.sync();
+    document.addEventListener('visibilitychange', this.onVis);
+    this.onPointer = (e) => {
+      this.pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
+      this.pointer.y = (e.clientY / window.innerHeight) * 2 - 1;
+    };
+    window.addEventListener('pointermove', this.onPointer);
+    this.frameStatic();
+    this.sync();
+  }
+  displace(t) {
+    const pos = this.geo.attributes.position;
+    const base = this.base;
+    const v = this.vec;
+    for (let i = 0; i < pos.count; i++) {
+      v.set(base[i * 3], base[i * 3 + 1], base[i * 3 + 2]);
+      const n = 0.16 * Math.sin(v.x * 2.1 + t) * Math.sin(v.y * 1.7 + t * 1.3) * Math.sin(v.z * 2.4 + t * 0.7);
+      v.normalize().multiplyScalar(1.35 + n);
+      pos.setXYZ(i, v.x, v.y, v.z);
+    }
+    pos.needsUpdate = true;
+    this.geo.computeVertexNormals();
+  }
+  frameStatic() {
+    if (!this.renderer) return;
+    this.displace(0.8);
+    this.renderer.render(this.scene, this.cam);
+  }
+  sync() {
+    if (this.motionOn() && this.visible && !document.hidden) this.start();
+    else this.stop();
+  }
+  start() {
+    if (this.raf || !this.renderer) return;
+    const frame = (now) => {
+      const t = now / 1000;
+      this.displace(t * 0.6);
+      const m = this.mesh;
+      const p = this.pointer;
+      m.rotation.y = t * 0.12;
+      m.rotation.x += (p.y * 0.25 - m.rotation.x) * 0.04;
+      m.rotation.z += (p.x * 0.18 - m.rotation.z) * 0.04;
+      this.renderer.render(this.scene, this.cam);
+      this.raf = requestAnimationFrame(frame);
+    };
+    this.raf = requestAnimationFrame(frame);
+  }
+  stop() {
+    if (this.raf) cancelAnimationFrame(this.raf);
+    this.raf = 0;
+  }
+  resize() {
+    if (!this.renderer || !this.host) return;
+    const w = this.host.clientWidth || 1;
+    const h = this.host.clientHeight || 1;
+    this.renderer.setSize(w, h, false);
+    this.cam.aspect = w / h;
+    this.cam.updateProjectionMatrix();
+    if (!this.raf) this.renderer.render(this.scene, this.cam);
+  }
+  dispose() {
+    clearTimeout(this.retry);
+    this.stop();
+    if (this.ro) this.ro.disconnect();
+    if (this.io) this.io.disconnect();
+    if (this.onVis) document.removeEventListener('visibilitychange', this.onVis);
+    if (this.onPointer) window.removeEventListener('pointermove', this.onPointer);
+    if (this.geo) this.geo.dispose();
+    if (this.mat) this.mat.dispose();
+    if (this.renderer) this.renderer.dispose();
+  }
+  frameStage() {
+    if (this.props.embedded) return { display: 'contents', minH: '0px', pad: '0px', bg: 'transparent', justify: 'stretch' };
+    return { display: 'grid', minH: '100vh', pad: '0px', bg: '#13202E', justify: 'stretch' };
+  }
+  renderVals() { return Object.assign(this.baseVals(), { st: this.frameStage() }); }
+  baseVals() {
+    return { failed: this.state.failed, setHost: this.setHost, setCanvas: this.setCanvas };
+  }
+}
+</script>
+</body>
+</html>
