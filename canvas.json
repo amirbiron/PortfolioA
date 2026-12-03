@@ -1,0 +1,118 @@
+{
+  "artboards": [
+    {
+      "file": "Main.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 4650,
+      "title": "עמוד הפורטפוליו",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "AuroraBlob.dc.html",
+      "x": 1560,
+      "y": 0,
+      "w": 560,
+      "h": 560,
+      "title": "בלוב אורורה (WebGL)",
+      "is_interactive": true
+    },
+    {
+      "file": "Typewriter.dc.html",
+      "x": 2200,
+      "y": 0,
+      "w": 720,
+      "h": 180,
+      "title": "מכונת כתיבה",
+      "is_interactive": true
+    },
+    {
+      "file": "EyeSwitch.dc.html",
+      "x": 2200,
+      "y": 260,
+      "w": 280,
+      "h": 180,
+      "title": "מתג עיניים",
+      "is_interactive": true
+    },
+    {
+      "file": "CtaButton.dc.html",
+      "x": 2560,
+      "y": 260,
+      "w": 360,
+      "h": 180,
+      "title": "כפתור הרמה ובועות",
+      "is_interactive": true
+    },
+    {
+      "file": "ScrambleHeading.dc.html",
+      "x": 2200,
+      "y": 520,
+      "w": 520,
+      "h": 180,
+      "title": "כותרת מתפענחת",
+      "is_interactive": true
+    },
+    {
+      "file": "Odometer.dc.html",
+      "x": 2800,
+      "y": 520,
+      "w": 240,
+      "h": 180,
+      "title": "אודומטר",
+      "is_interactive": true
+    },
+    {
+      "file": "Projects.dc.html",
+      "x": 1560,
+      "y": 820,
+      "w": 1280,
+      "h": 1100,
+      "title": "פרויקטים: טאבים נוזליים, הטיה ודיאלוג",
+      "is_interactive": true
+    },
+    {
+      "file": "FanDrawer.dc.html",
+      "x": 1560,
+      "y": 2440,
+      "w": 800,
+      "h": 640,
+      "title": "מניפת שירותים",
+      "is_interactive": true
+    },
+    {
+      "file": "SwipeStack.dc.html",
+      "x": 2440,
+      "y": 2440,
+      "w": 640,
+      "h": 640,
+      "title": "חפיסת תהליך העבודה",
+      "is_interactive": true
+    },
+    {
+      "file": "AquariumForm.dc.html",
+      "x": 1560,
+      "y": 3200,
+      "w": 800,
+      "h": 840,
+      "title": "טופס אקווריום",
+      "is_interactive": true
+    }
+  ],
+  "annotations": [
+    {
+      "id": "components",
+      "x": 1560,
+      "y": -300,
+      "w": 240,
+      "maxW": 1500,
+      "text": "רכיבי האנימציה",
+      "kind": "title1"
+    }
+  ],
+  "launch": {
+    "view": "canvas"
+  }
+}
