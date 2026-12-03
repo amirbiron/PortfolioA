@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>פרויקטים — סינון, הטיה ודיאלוג פרטים</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<link rel="stylesheet" href="./assets/1b3576f427aaeced93d36076edcf6bea.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@200;400;700&amp;family=IBM+Plex+Mono:wght@400&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="display: {{st.display}}; min-height: {{st.minH}}; padding: {{st.pad}}; background: {{st.bg}}; box-sizing: border-box; align-content: center; justify-items: {{st.justify}}">
+<div dir="rtl" class="fx" ref="{{setRoot}}" style="position: relative; width: 100%; font-family: 'IBM Plex Sans Hebrew', system-ui, sans-serif; color: #E9EEF2; font-size: 16px; line-height: 1.7">
+<div class="lt-scroll" style="max-width: 100%; overflow-x: auto; margin-bottom: 28px; padding-bottom: 2px">
+<div role="tablist" aria-label="סינון פרויקטים" ref="{{setBar}}" style="position: relative; display: inline-flex; gap: 2px; padding: 4px; border: 1px solid #22364A; border-radius: 999px">
+<span ref="{{setPill}}" aria-hidden="true" style="position: absolute; top: 4px; bottom: 4px; left: 0px; width: 0px; border-radius: 999px; background: #2EC4AE"></span>
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="5">
+<button type="button" role="tab" aria-selected="{{t.selected}}" class="lt-tab" ref="{{t.ref}}" onClick="{{t.pick}}" style="position: relative; z-index: 1; min-height: 44px; padding: 8px 18px; border-radius: 999px; font-size: 15px; font-weight: 700">{{t.label}}</button>
+</sc-for>
+</div>
+</div>
+<div ref="{{setGrid}}" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 20px">
+<sc-for list="{{cards}}" as="p" hint-placeholder-count="6">
+<div style="perspective: 900px; opacity: {{p.op}}; transition: opacity .2s ease .08s">
+<button type="button" class="tilt" ref="{{p.ref}}" onClick="{{p.open}}" onPointerMove="{{p.move}}" onPointerLeave="{{p.leave}}" aria-haspopup="dialog" style="position: relative; display: flex; flex-direction: column; gap: 12px; width: 100%; height: 100%; min-height: 236px; padding: 24px; text-align: start; background: #1A2B3C; border: 1px solid #22364A; border-radius: 18px; transform-style: preserve-3d">
+<span class="tilt-glare" aria-hidden="true" style="position: absolute; inset: 0; border-radius: 18px; pointer-events: none"></span>
+<span style="display: flex; align-items: center; justify-content: space-between; gap: 10px; transform: translateZ(34px)">
+<span style="font-size: 22px; font-weight: 700; line-height: 1.3">{{p.title}}</span>
+<sc-if value="{{p.client}}" hint-placeholder-val="{{ false }}"><span style="flex: none; font-size: 12px; color: #A3B3C2; border: 1px solid #2C4258; border-radius: 999px; padding: 2px 10px">פרויקט ללקוח</span></sc-if>
+</span>
+<span style="display: block; color: #A3B3C2; font-size: 15px; line-height: 1.7; transform: translateZ(22px)">{{p.desc}}</span>
+<span dir="ltr" style="margin-top: auto; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; transform: translateZ(16px)">
+<sc-for list="{{p.chips}}" as="c" hint-placeholder-count="3"><span class="fx-mono" style="font-size: 12px; line-height: 1.6; color: #C9D6E0; background: #13202E; border-radius: 6px; padding: 2px 8px">{{c}}</span></sc-for>
+</span>
+</button>
+</div>
+</sc-for>
+</div>
+<sc-if value="{{isOpen}}" hint-placeholder-val="{{ false }}">
+<div ref="{{setBackdrop}}" onClick="{{close}}" aria-hidden="true" style="position: absolute; inset: -16px; z-index: 40; border-radius: 22px; background: rgba(9,16,24,.78)"></div>
+<div role="dialog" aria-modal="true" aria-labelledby="pj-dialog-title" tabIndex="-1" ref="{{setDialog}}" onKeyDown="{{dialogKey}}" style="position: absolute; z-index: 41; left: 0px; right: 0px; top: {{dlgTop}}px; margin: 0 auto; width: min(760px, 100%); box-sizing: border-box; padding: 28px; background: #1A2B3C; border: 1px solid #2C4258; border-radius: 20px; transform-origin: top left; outline: none">
+<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 16px">
+<div style="min-width: 0">
+<h3 id="pj-dialog-title" style="margin: 0; font-size: 28px; font-weight: 700; line-height: 1.3">{{cur.title}}</h3>
+<p style="margin: 6px 0 0; color: #2EC4AE; font-size: 16px; line-height: 1.6">{{cur.subtitle}}</p>
+</div>
+<button type="button" aria-label="סגירה" onClick="{{close}}" style="flex: none; width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid #2C4258; border-radius: 12px; color: #E9EEF2">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+</button>
+</div>
+<p style="margin: 18px 0 0; line-height: 1.85">{{cur.full}}</p>
+<h4 style="margin: 24px 0 8px; font-size: 15px; font-weight: 700; color: #A3B3C2">מה יש בו</h4>
+<ul style="margin: 0; padding-inline-start: 20px; display: flex; flex-direction: column; gap: 6px; font-size: 15px; line-height: 1.7">
+<sc-for list="{{cur.features}}" as="f" hint-placeholder-count="4"><li>{{f}}</li></sc-for>
+</ul>
+<h4 style="margin: 24px 0 8px; font-size: 15px; font-weight: 700; color: #A3B3C2">טכנולוגיות</h4>
+<div dir="ltr" style="display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px">
+<sc-for list="{{cur.tech}}" as="t" hint-placeholder-count="5"><span class="fx-mono" style="font-size: 12px; line-height: 1.6; color: #C9D6E0; background: #13202E; border-radius: 6px; padding: 2px 8px">{{t}}</span></sc-for>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 26px">
+<sc-for list="{{cur.links}}" as="l" hint-placeholder-count="1"><a class="btn-ghost" href="{{l.href}}" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; font-size: 15px">{{l.label}}</a></sc-for>
+<sc-if value="{{cur.closed}}" hint-placeholder-val="{{ false }}"><span style="color: #A3B3C2; font-size: 14px">קוד סגור - פרויקט ללקוח</span></sc-if>
+</div>
+</div>
+</sc-if>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"motion":{"editor":"boolean","default":true},"$preview":{"width":1280,"height":1500}}'>
+class Component extends DCLogic {
+  state = { tab: 'all', open: null, dlgTop: 0 };
+  root = null;
+  bar = null;
+  pill = null;
+  grid = null;
+  dialog = null;
+  backdrop = null;
+  tabEls = {};
+  cardEls = {};
+  setRoot = (el) => { this.root = el; };
+  setBar = (el) => { this.bar = el; };
+  setPill = (el) => { this.pill = el; };
+  setGrid = (el) => { this.grid = el; };
+  setDialog = (el) => { this.dialog = el; };
+  setBackdrop = (el) => { this.backdrop = el; };
+  motionOn() {
+    let reduce = false;
+    try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+    return this.props.motion !== false && !reduce;
+  }
+  rawProjects() {
+    return [
+      { slug: 'codekeeper', title: 'CodeKeeper', cat: 'dev', client: false,
+        desc: 'מקום לשמור קוד, מסמכים ופתקים, שסוכני AI מתחברים אליו, קוראים בו וכותבים בו. הבסיס לתיעוד חי של הפרויקט.',
+        subtitle: 'קוד, מסמכים ופתקים, שהסוכן שלך קורא ומעדכן',
+        full: 'CodeKeeper הוא WebApp (ובוט טלגרם) לשמירת קוד ומסמכי Markdown, עם לוחות פתקים, אוספים של קבצים וחיפוש סמנטי בקבצים שלך. דרך שרת MCP, סוכנים כמו Claude Code, Claude.ai ו-Gemini קוראים וכותבים בקבצים ובפתקים. הם מעדכנים מסמך תיעוד לכל נושא מורכב, כך שסשן חדש מתחיל מההחלטות שכבר התקבלו. הבוט מגבה ריפואים מגיטהאב לקובץ ZIP ומשחזר אותם בלחיצה.',
+        tech: ['Python', 'Flask', 'Telegram Bot API', 'GitHub API', 'MongoDB', 'Redis', 'Docker', 'OpenTelemetry', 'Prometheus', 'Grafana'],
+        features: ['תיעוד חי לפי נושא: מסמכים שהסוכן קורא לפני עבודה ומעדכן עם הממצאים', 'הוראות לסוכן (פריימר) שמגיעות לכל סשן חדש של Claude Code תוך דקה מהעריכה', 'לוחות פתקים בכתב יד, עם Markdown מלא, תזכורות והתראות פוש', 'שרשורי תגובות על פתקים בין המשתמש לסוכן, עם התראה בשני הכיוונים', 'תצוגת Markdown מלאה למסמכי ‎.md עם סימניות ותוכן עניינים צף לניווט נוח ומהיר', 'ייצוא Markdown ל-HTML מעוצב'],
+        links: [{ label: 'codekeeper.dev', href: 'https://codekeeper.dev' }, { label: 'הקוד ב-GitHub', href: 'https://github.com/amirbiron/CodeBot' }] },
+      { slug: 'myagent', title: 'myAgent', cat: 'bots', client: true,
+        desc: 'סוכן מכירות אישי לוואטסאפ וטלגרם — מנהל בשבילך שיחות התעניינות כשאתה לא זמין',
+        subtitle: 'סוכן AI אישי לוואטסאפ וטלגרם עם בסיס ידע אישי ודשבורד ניהול',
+        full: 'סוכן AI אישי שמנהל בשבילך שיחות מכירה והתעניינות בוואטסאפ ובטלגרם, כשאתה לא זמין לענות בעצמך — מבוסס על בסיס ידע שאתה מכניס ועל הטון שלך. Listener נפרד לכל ערוץ נכנס לאותו backend, השיחות מופרדות לפי ערוץ.',
+        tech: ['FastAPI', 'MongoDB', 'Node.js', 'whatsapp-web.js', 'Telethon', 'Next.js 14', 'Tailwind', 'Gemini 2.5 Pro', 'Claude Sonnet', 'Render'],
+        features: ['Listener נפרד ל-WhatsApp ול-Telegram (חשבון אישי, לא בוט) שמזין אותו backend', 'הפרדת שיחות לפי ערוץ — אותו איש קשר בשני ערוצים = שתי שיחות נפרדות', 'תמיכה ב-2 מודלים (Gemini 2.5 Pro / Claude Sonnet) בלחיצת משתנה סביבה', 'RAG פשוט מבסיס ידע אישי שמזין המשתמש', 'דשבורד Next.js עם מתג זמין/לא זמין, צפייה והתערבות בשיחות וניהול בסיס הידע', 'התראות טלגרם בזמן אמת על כל מענה — אפשרות לקפוץ ולהשתלט על השיחה'],
+        links: [] },
+      { slug: 'ai-business-bot', title: 'AI Business Chatbot', cat: 'bots', client: false,
+        desc: 'בוט שלומד את העסק שלך, עונה ללקוחות 24/7, ומציע תורים אוטומטית + פאנל ווב לניהול',
+        subtitle: "צ'אטבוט AI לשירות לקוחות 24/7 עם זימון תורים ופאנל ניהול",
+        full: 'בוט AI שלומד את העסק שלך ועונה ללקוחות 24/7 בטלגרם. כולל מערכת RAG (Retrieval-Augmented Generation) עם 3 שכבות LLM, זימון תורים אוטומטי, מצב חופשה, שעות פעילות עם לוח חגים ישראלי, ופאנל ניהול מלא.',
+        tech: ['Python', 'Flask', 'HTMX', 'OpenAI API', 'FAISS', 'SQLite', 'Telegram Bot API'],
+        features: ['מענה AI 24/7 מבוסס בסיס ידע של העסק', 'זימון תורים אוטומטי עם תזכורות', 'מצב Live Chat — העברה לנציג אנושי', 'מצב חופשה עם הודעה אוטומטית', 'Broadcast — שליחת הודעות מרוכזות לכל המשתמשים', 'פאנל ניהול מלא עם HTMX'],
+        links: [{ label: 'בוט הדמו בטלגרם', href: 'https://t.me/ai_business2U_bot' }, { label: 'דף נחיתה', href: 'https://amirbiron.github.io/ChatBotLanding/' }] },
+      { slug: 'fb-leads-scanner', title: 'FB Leads Scanner', cat: 'bots', client: true,
+        desc: 'בוט שסורק קבוצות פייסבוק ושולח לך פוסטים שאתה מחשיב ללידים + פאנל ווב לניהול',
+        subtitle: 'סורק קבוצות פייסבוק אוטומטי עם סיווג AI + פאנל ניהול',
+        full: 'סורק אוטומטי שעובר על קבוצות פייסבוק, מזהה פוסטים שרלוונטיים כלידים באמצעות AI, ושולח התראות לטלגרם. כולל פאנל ווב מלא לניהול קבוצות, מילות מפתח, הגדרות סריקה, ודשבורד סטטיסטיקות.',
+        tech: ['Python', 'Flask', 'Playwright', 'OpenAI API', 'SQLite', 'Telegram Bot API'],
+        features: ['סריקה אוטומטית לפי לוח זמנים + שעות שקט', 'סיווג AI חכם עם prompt מותאם לכל סוג ליד', 'פאנל ווב מלא — סטטיסטיקות, קבוצות, מילות מפתח, חסימות', 'התראות טלגרם עם מילות Hot Word', 'פילטר מרובה שלבים — גיל, כפילויות, מילות חסימה'],
+        links: [{ label: 'דף נחיתה', href: 'https://amirbiron.github.io/Landing_FB_Lids/' }] },
+      { slug: 'leadsflow', title: 'LeadsFlow', cat: 'biz', client: true,
+        desc: "מערכת ניהול תקשורת ולידים רב-ערוצית — מייל, וואטסאפ, מסנג'ר ואינסטגרם בתיבה אחת עם טיוטות AI",
+        subtitle: 'Inbox מאוחד לכל ערוצי הלידים עם סיווג AI וטיוטת תשובה אוטומטית',
+        full: "מערכת SaaS שמרכזת לבעל העסק מקום אחד לכל הפניות הנכנסות — מהמייל, מהוואטסאפ, ממסנג'ר ומהאינסטגרם — מסווגת אוטומטית כל הודעה, ומכינה טיוטת תשובה מתאימה כדי שבעל העסק רק יאשר וישלח. כוללת התראות טלגרם בזמן אמת על לידים חמים.",
+        tech: ['FastAPI', 'SQLAlchemy 2.0 (async)', 'PostgreSQL + pgvector', 'Anthropic Claude', 'OpenAI Embeddings', 'Green API', 'Meta Cloud API', 'Next.js 15', 'Tailwind', 'shadcn/ui', 'APScheduler', 'Render', 'Supabase'],
+        features: ['דשבורד מאוחד לכל הערוצים — מייל, WhatsApp, Messenger ו-Instagram', 'סיווג חכם של פניות עם Claude Haiku — חם/פושר/קר, לקוח קיים, שאלה, ספאם + Lead Score', 'טיוטת תשובה אוטומטית עם Claude Sonnet בטון של העסק וההיסטוריה של הלקוח', "התראות טלגרם בזמן אמת עם כפתור 'שלח' inline — סגירה מלאה מהנייד תוך שניות", 'בסיס ידע (FAQ) עם חיפוש סמנטי (pgvector + OpenAI embeddings)', 'Adapter אחיד ל-WhatsApp — מעבר חופשי בין Green API ל-Meta Cloud API'],
+        links: [] },
+      { slug: 'contentflow', title: 'ContentFlow', cat: 'biz', client: true,
+        desc: 'מחולל תוכן שיווקי לעסקים — יוצר פוסטים בעברית בסגנון שלך לפי דוגמאות שסיפקת',
+        subtitle: 'מחולל פוסטים שיווקיים בעברית עם פרופיל עסק וניתוח דוגמאות סגנון',
+        full: "מערכת SaaS שיוצרת פוסטים שיווקיים בעברית עבור בעלי עסקים, על בסיס פרופיל מותאם והדוגמאות שהלקוח סיפק — כדי שכל פוסט יישמע 'ממש כמוהם' ולא כמו AI גנרי.",
+        tech: ['FastAPI', 'MongoDB', 'Anthropic Claude (Sonnet 4.6)', 'Prompt Caching', 'Jinja2', 'Alpine.js', 'Tailwind', 'Render'],
+        features: ['Onboarding שמלמד את המערכת על העסק — תחום, קהל יעד, טון דיבור', 'ניתוח דוגמאות תוכן שהלקוח מספק לזיקוק הסגנון', 'פרופיל עסק מתמשך — כל פוסט עתידי נשען עליו ללא הסבר מחדש', 'יצירת תוכן עם Claude Sonnet 4.6 + Prompt Caching — מהיר וזול', 'מערכת Auth רב-משתמשית עם bcrypt ו-cookie sessions', 'UI בעברית עם Design System אחיד ו-RTL מלא'],
+        links: [] },
+      { slug: 'offerflow', title: 'OfferFlow', cat: 'biz', client: true,
+        desc: 'מחולל הצעות מחיר וחוזים ב-AI — מתיאור חופשי ל-PDF ממותג ב-60 שניות, עם חתימה דיגיטלית ו-tracking',
+        subtitle: 'מחולל הצעות מחיר וחוזים בעברית עם AI, חתימה דיגיטלית ומעקב פתיחה',
+        full: 'מערכת SaaS בעברית שמייצרת הצעות מחיר מקצועיות ב-PDF עבור עסקי שירות תוך 60 שניות — עם AI שמנסח את הטקסט, מילוי חכם מתיאור חופשי (Quick AI), חתימה דיגיטלית בעמוד הציבורי ומעקב על מתי הלקוח פתח את ההצעה.',
+        tech: ['FastAPI', 'Python 3.11', 'MongoDB (Motor async)', 'Anthropic Claude (Sonnet 4.6)', 'Prompt Caching', 'WeasyPrint', 'Jinja2', 'Tailwind', 'Alpine.js', 'Cloudflare R2', 'Render'],
+        features: ['Quick AI — מתיאור חופשי להצעה מלאה ב-JSON מובנה', 'עורך עם תצוגה חיה (Split-View) של ה-PDF', 'הפקת PDF ממותג בעברית עם WeasyPrint — RTL, צבעי מותג, לוגו וחתימה', 'חישובי מע"מ, הנחות, מטבע, תוקף ומספור הצעות אוטומטי (QT-2026-0001)', "AI לניסוח פתיח, סיום ותיאור פריט 'מקטן למקצועי'", 'קטלוג שירותים — CRUD מלא עם מחירים ויחידות (פריט/שעה/יום/פרויקט)'],
+        links: [] },
+      { slug: 'mentoros', title: 'MentorOS', cat: 'apps', client: true,
+        desc: 'מנטור אישי מבוסס AI עם זיכרון ארוך טווח — מזהה דפוסים, מנתח החלטות ומלווה צמיחה אישית',
+        subtitle: 'מנטור AI אישי עם זיכרון סמנטי, ניתוח החלטות מובנה וזיהוי דפוסי חשיבה',
+        full: "MentorOS הוא מנטור אישי שזוכר אותך — כל שיחה מחלצת זיכרונות (ערכים, פחדים, דפוסים, מטרות) ושומרת אותם כוקטורים ב-pgvector. במקום צ'אטבוט חסר הקשר, המנטור מזהה חזרות מעגליות בחשיבה, מציע עדשות קוגניטיביות חלופיות ומנתח החלטות מכמה זוויות. כולל תהליך הכרות מובנה, מודולי העמקה ב-6 תחומים, רפלקציה שבועית, וייבוא שיחות מ-ChatGPT/Claude/Gemini — מערכת שלמה לליווי צמיחה אישית.",
+        tech: ['Next.js', 'TypeScript', 'Tailwind CSS', 'FastAPI', 'PostgreSQL', 'pgvector', 'Google Gemini API', 'OpenAI Embeddings', 'Zustand', 'React Query'],
+        features: ["צ'אט מנטורינג עם שליפת זיכרונות סמנטית (cosine similarity)", 'חילוץ זיכרונות אוטומטי — 11 סוגים (ערכים, דפוסים, פחדים, מטרות, החלטות ועוד)', 'זיהוי לולאות חשיבה מעגליות + הזרקת עדשות קוגניטיביות (Best Friend, Future Self, Values-First...)', 'ניתוח החלטות מובנה — אפשרויות, נקודות עיוורות, דפוסים רלוונטיים', 'Deep Dive — 30 שאלות ב-6 מודולים לבניית פרופיל זהות מעמיק', 'ייבוא שיחות מ-AI אחרים (ChatGPT, Claude, Gemini) עם חילוץ זיכרונות'],
+        links: [{ label: 'דף נחיתה', href: 'https://mentorai-k5y0.onrender.com/?home=1' }] },
+      { slug: 'codekeeper-mcp', title: 'CodeKeeper MCP', cat: 'dev', client: false,
+        desc: 'שרת MCP שמחבר סוכני AI כמו Claude לחשבון ב-CodeKeeper — קריאה וכתיבה של קבצים, פתקים ואוספים',
+        subtitle: 'שרת MCP מרוחק שחושף את CodeKeeper לסוכני AI, עם OAuth, הרשאות וגרסאות',
+        full: 'שרת ה-MCP של CodeKeeper הוא שירות נפרד שדרכו עוזר AI, כמו Claude, מתחבר לחשבון של משתמש ב-CodeKeeper. במקום להעתיק קוד מהבוט ולהדביק אותו בשיחה, המשתמש מחבר את Claude פעם אחת, ומאותו רגע Claude יכול למצוא, לקרוא, לשמור ולערוך קבצים, פתקים ואוספים — כשכל עריכה נשמרת כגרסה חדשה, וכל משתמש רואה רק את התוכן שלו.',
+        tech: ['Python', 'MCP Python SDK', 'ASGI / uvicorn', 'Streamable HTTP', 'OAuth 2.1 + PKCE', 'MongoDB', 'Git Mirrors', 'PostHog'],
+        features: ['חיבור סוכן AI לחשבון ב-CodeKeeper: למשל מ-claude.ai ומ-Claude Code', '33 כלים לקריאה וכתיבה של קבצים, פתקים ואוספים, וכלי ריפו לאדמין', 'קריאה ממוקדת: מפת כותרות, סעיף אחד או טווח שורות, במקום קובץ שלם', 'כל עריכה נשמרת כגרסה חדשה, ושום תוכן לא נדרס', 'הרשאות לפי בחירה: קריאה בלבד או קריאה וכתיבה, וכל משתמש רואה רק את התוכן שלו', 'פריימר: הוראות אישיות שהסוכן טוען בתחילת כל סשן'],
+        links: [{ label: 'תיעוד', href: 'https://amirbiron.github.io/CodeBot/mcp-server.html' }, { label: 'README', href: 'https://github.com/amirbiron/CodeBot/blob/main/mcp_server/README.md' }] },
+      { slug: 'routine-anchors', title: 'שגרה בחוסר שגרה', cat: 'apps', client: false,
+        desc: 'כלי אינטראקטיבי לבניית עוגני שגרה יומיים לילדים בתקופות של חוסר ודאות',
+        subtitle: 'אפליקציית ווב לבניית שגרה יומית לילדים — עם דראג-אנד-דרופ, שיחת ערב ומערכת תגמולים',
+        full: 'אפליקציה אינטראקטיבית שעוזרת להורים וילדים לבנות סדר יום יציב בתקופות לא יציבות. כוללת בניית יום עם גרירת פעילויות, מאגר פעילויות מותאם אישית, שיחת ערב עם רפלקציה על היום, מערכת אסימונים (תגמולים וחיזוקים), מדריך מקצועי להורים מאת מנתחת התנהגות, Push Notifications לתזכורות, ודארק מוד.',
+        tech: ['TypeScript', 'React 19', 'Tailwind CSS 4', 'tRPC', 'Drizzle ORM', 'MySQL', 'Express', 'dnd-kit', 'Framer Motion', 'Web Push', 'AWS S3'],
+        features: ['בניית סדר יום עם גרירת פעילויות לפי ארוחות (בוקר, צהריים, ערב)', 'מאגר פעילויות מותאם אישית עם אייקונים וקטגוריות', 'שיחת ערב — רפלקציה יומית עם בחירת מצב רוח ושאלות מנחות', 'מערכת אסימונים — חיזוקים ותגמולים לילדים', 'מדריך מקצועי להורים מאת מנתחת התנהגות', 'Push Notifications לתזכורות יומיות'],
+        links: [{ label: 'האפליקציה', href: 'https://routine-anchors.onrender.com' }, { label: 'הקוד ב-GitHub', href: 'https://github.com/amirbiron/routine' }] }
+    ];
+  }
+  data() {
+    if (this._data) return this._data;
+    this._data = this.rawProjects().map((p) => {
+      const item = Object.assign({}, p);
+      item.chips = p.tech.slice(0, 4);
+      item.closed = p.client && p.links.length === 0;
+      item.ref = (el) => { if (el) this.cardEls[p.slug] = el; };
+      item.open = (e) => this.openProject(p.slug, e);
+      item.move = (e) => this.tilt(e);
+      item.leave = (e) => this.untilt(e.currentTarget);
+      return item;
+    });
+    return this._data;
+  }
+  tabDefs() {
+    if (this._tabs) return this._tabs;
+    const defs = [['all', 'הכל'], ['bots', 'בוטים'], ['biz', 'לעסקים'], ['apps', 'אפליקציות'], ['dev', 'למפתחים']];
+    this._tabs = defs.map((d) => ({
+      key: d[0],
+      label: d[1],
+      ref: (el) => { if (el) this.tabEls[d[0]] = el; },
+      pick: () => this.selectTab(d[0])
+    }));
+    return this._tabs;
+  }
+  componentDidMount() {
+    this.placePill(this.state.tab, false);
+    if (typeof ResizeObserver !== 'undefined' && this.bar) {
+      this.ro = new ResizeObserver(() => this.placePill(this.state.tab, false));
+      this.ro.observe(this.bar);
+    }
+  }
+  componentWillUnmount() { if (this.ro) this.ro.disconnect(); }
+  placePill(key, animate) {
+    const btn = this.tabEls[key];
+    const pill = this.pill;
+    if (!btn || !pill) return;
+    const l2 = btn.offsetLeft;
+    const w2 = btn.offsetWidth;
+    const l1 = parseFloat(pill.style.left) || 0;
+    const w1 = parseFloat(pill.style.width) || 0;
+    if (animate && w1 > 0 && this.motionOn() && pill.animate) {
+      const left = Math.min(l1, l2);
+      const span = (Math.max(l1 + w1, l2 + w2) - left) * 1.06;
+      pill.animate([
+        { left: l1 + 'px', width: w1 + 'px' },
+        { left: (left - span * 0.03) + 'px', width: span + 'px', offset: 0.45 },
+        { left: l2 + 'px', width: w2 + 'px' }
+      ], { duration: 520, easing: 'cubic-bezier(.2,1.25,.3,1)' });
+    }
+    pill.style.left = l2 + 'px';
+    pill.style.width = w2 + 'px';
+  }
+  selectTab(key) {
+    if (key === this.state.tab) return;
+    this.placePill(key, true);
+    this.setState({ tab: key });
+    if (this.grid && this.grid.animate && this.motionOn()) {
+      this.grid.animate([
+        { opacity: 0, transform: 'translateY(10px)', filter: 'blur(5px)' },
+        { opacity: 1, transform: 'none', filter: 'blur(0px)' }
+      ], { duration: 340, easing: 'cubic-bezier(.22,1,.36,1)' });
+    }
+  }
+  tilt(e) {
+    if (e.pointerType !== 'mouse' || !this.motionOn() || this.state.open) return;
+    const el = e.currentTarget;
+    const r = el.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    const nx = (e.clientX - r.left) / r.width;
+    const ny = (e.clientY - r.top) / r.height;
+    el.classList.add('tracking');
+    el.style.transform = 'rotateX(' + ((0.5 - ny) * 20).toFixed(2) + 'deg) rotateY(' + ((nx - 0.5) * 28).toFixed(2) + 'deg)';
+    el.style.setProperty('--gx', (nx * 100).toFixed(1) + '%');
+    el.style.setProperty('--gy', (ny * 100).toFixed(1) + '%');
+  }
+  untilt(el) {
+    if (!el) return;
+    el.classList.remove('tracking');
+    el.style.transform = '';
+  }
+  cardBox(slug) {
+    const el = this.cardEls[slug];
+    if (!el || !this.root) return null;
+    const rr = this.root.getBoundingClientRect();
+    const cr = el.getBoundingClientRect();
+    const k = rr.width ? this.root.offsetWidth / rr.width : 1;
+    return { left: (cr.left - rr.left) * k, top: (cr.top - rr.top) * k, width: cr.width * k, height: cr.height * k };
+  }
+  openProject(slug) {
+    if (this.state.open) return;
+    this.untilt(this.cardEls[slug]);
+    const box = this.cardBox(slug);
+    this.fromBox = box;
+    this.pendingFlip = true;
+    this.setState({ open: slug, dlgTop: box ? Math.max(0, box.top - 24) : 0 });
+  }
+  componentDidUpdate(prevProps, prevState) {
+    if (this.state.open && this.pendingFlip && this.dialog && this.root) {
+      const h = this.dialog.offsetHeight;
+      const maxTop = Math.max(0, this.root.offsetHeight - h);
+      const want = Math.min(this.state.dlgTop, maxTop);
+      if (want !== this.state.dlgTop) { this.setState({ dlgTop: want }); return; }
+      this.pendingFlip = false;
+      this.flipIn();
+    }
+  }
+  flipIn() {
+    const d = this.dialog;
+    const from = this.fromBox;
+    try { d.focus({ preventScroll: true }); } catch (e) { d.focus(); }
+    if (this.backdrop && this.backdrop.animate && this.motionOn()) {
+      this.backdrop.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, easing: 'ease-out' });
+    }
+    if (from && d.animate && this.motionOn()) {
+      const dx = from.left - d.offsetLeft;
+      const dy = from.top - d.offsetTop;
+      const sx = from.width / d.offsetWidth;
+      const sy = from.height / d.offsetHeight;
+      d.animate([
+        { transform: 'translate(' + dx + 'px, ' + dy + 'px) scale(' + sx + ', ' + sy + ')', opacity: 0.6 },
+        { transform: 'none', opacity: 1 }
+      ], { duration: 480, easing: 'cubic-bezier(.22,1,.36,1)' });
+    }
+    if (d.scrollIntoView) {
+      try { d.scrollIntoView({ block: 'nearest', behavior: this.motionOn() ? 'smooth' : 'auto' }); } catch (e) {}
+    }
+  }
+  closeProject() {
+    const slug = this.state.open;
+    if (!slug || this.closing) return;
+    const d = this.dialog;
+    const done = () => {
+      this.closing = false;
+      this.setState({ open: null });
+      const card = this.cardEls[slug];
+      if (card) { try { card.focus({ preventScroll: true }); } catch (e) { card.focus(); } }
+    };
+    const to = this.cardBox(slug);
+    if (d && to && d.animate && this.motionOn()) {
+      this.closing = true;
+      const dx = to.left - d.offsetLeft;
+      const dy = to.top - d.offsetTop;
+      const sx = to.width / d.offsetWidth;
+      const sy = to.height / d.offsetHeight;
+      if (this.backdrop && this.backdrop.animate) {
+        this.backdrop.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, easing: 'ease-in', fill: 'forwards' });
+      }
+      d.animate([
+        { transform: 'none', opacity: 1 },
+        { transform: 'translate(' + dx + 'px, ' + dy + 'px) scale(' + sx + ', ' + sy + ')', opacity: 0.5 }
+      ], { duration: 340, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'forwards' }).onfinish = done;
+    } else {
+      done();
+    }
+  }
+  frameStage() {
+    if (this.props.embedded) return { display: 'contents', minH: '0px', pad: '0px', bg: 'transparent', justify: 'stretch' };
+    return { display: 'grid', minH: '100vh', pad: '40px', bg: '#13202E', justify: 'stretch' };
+  }
+  renderVals() { return Object.assign(this.baseVals(), { st: this.frameStage() }); }
+  baseVals() {
+    const tab = this.state.tab;
+    const all = this.data();
+    const open = this.state.open;
+    const cards = all.filter((p) => tab === 'all' || p.cat === tab).map((p) => Object.assign({}, p, { op: open === p.slug ? 0 : 1 }));
+    const cur = all.find((p) => p.slug === open) || all[0];
+    return {
+      tabs: this.tabDefs().map((t) => ({ label: t.label, ref: t.ref, pick: t.pick, selected: t.key === tab })),
+      cards: cards,
+      isOpen: !!open,
+      cur: cur,
+      dlgTop: this.state.dlgTop,
+      close: () => this.closeProject(),
+      dialogKey: (e) => { if (e.key === 'Escape') { e.stopPropagation(); this.closeProject(); } },
+      setRoot: this.setRoot,
+      setBar: this.setBar,
+      setPill: this.setPill,
+      setGrid: this.setGrid,
+      setDialog: this.setDialog,
+      setBackdrop: this.setBackdrop
+    };
+  }
+}
+</script>
+</body>
+</html>
