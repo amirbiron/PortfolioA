@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>כפתור עם הרמה ובועות</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<link rel="stylesheet" href="./assets/1b3576f427aaeced93d36076edcf6bea.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@200;400;700&amp;family=IBM+Plex+Mono:wght@400&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="display: {{st.display}}; min-height: {{st.minH}}; padding: {{st.pad}}; background: {{st.bg}}; box-sizing: border-box; align-content: center; justify-items: {{st.justify}}">
+<div dir="rtl" class="fx" style="display: inline-block; padding: 16px 0 4px; font-family: 'IBM Plex Sans Hebrew', system-ui, sans-serif; color: #E9EEF2">
+<a href="{{href}}" ref="{{setEl}}" class="cta btn-primary {{liftClass}}" onPointerDown="{{down}}" onPointerUp="{{up}}" onPointerLeave="{{cancel}}" onPointerCancel="{{cancel}}" style="position: relative; overflow: hidden; isolation: isolate; display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 30px; font-size: 17px; text-decoration: none; color: #13202E; touch-action: manipulation">
+<sc-for list="{{bubbles}}" as="b" hint-placeholder-count="0">
+<span ref="{{b.ref}}" aria-hidden="true" style="position: absolute; z-index: -1; border-radius: 50%; pointer-events: none; background: currentColor; opacity: 0; left: {{b.x}}px; top: {{b.y}}px; width: {{b.s}}px; height: {{b.s}}px"></span>
+</sc-for>
+<span>{{label}}</span>
+</a>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"label":{"editor":"text","default":"שלחו לי אפיון"},"href":{"editor":"text","default":"#contact"},"motion":{"editor":"boolean","default":true},"$preview":{"width":360,"height":180}}'>
+class Component extends DCLogic {
+  state = { lifted: false, bubbles: [] };
+  el = null;
+  seq = 0;
+  setEl = (el) => { this.el = el; };
+  motionOn() {
+    let reduce = false;
+    try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+    return this.props.motion !== false && !reduce;
+  }
+  removeBubble(id) {
+    this.setState((s) => ({ bubbles: s.bubbles.filter((b) => b.id !== id) }));
+  }
+  makeBubbles(e) {
+    const el = this.el;
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    const k = r.width ? el.offsetWidth / r.width : 1;
+    const x0 = (e.clientX - r.left) * k;
+    const y0 = (e.clientY - r.top) * k;
+    const W = el.offsetWidth;
+    const H = el.offsetHeight;
+    const goLeft = x0 > W / 2;
+    const list = [];
+    for (let i = 0; i < 6; i++) {
+      const id = ++this.seq;
+      const s = 14 + Math.random() * 26;
+      const travel = (goLeft ? -1 : 1) * (W * (0.55 + Math.random() * 0.5));
+      const dy = (Math.random() - 0.5) * H * 0.6;
+      const dur = 650 + Math.random() * 300;
+      const delay = i * 55;
+      let started = false;
+      list.push({
+        id: id,
+        x: Math.round(x0 - s / 2),
+        y: Math.round(y0 - s / 2),
+        s: Math.round(s),
+        ref: (node) => {
+          if (!node || started || !node.animate) return;
+          started = true;
+          const a = node.animate([
+            { transform: 'translate(0px, 0px) scale(.25)', opacity: 0.4 },
+            { transform: 'translate(' + travel * 0.6 + 'px, ' + dy * 0.6 + 'px) scale(1)', opacity: 0.25, offset: 0.6 },
+            { transform: 'translate(' + travel + 'px, ' + dy + 'px) scale(1.7)', opacity: 0 }
+          ], { duration: dur, delay: delay, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards' });
+          a.onfinish = () => this.removeBubble(id);
+        }
+      });
+    }
+    this.setState((st) => ({ bubbles: st.bubbles.concat(list) }));
+  }
+  drop() {
+    if (!this.el || !this.el.animate) return;
+    this.el.animate([
+      { transform: 'translateY(-12px) scale(1.04)' },
+      { transform: 'translateY(5px) scale(.98)', offset: 0.45 },
+      { transform: 'translateY(-3px) scale(1.01)', offset: 0.7 },
+      { transform: 'translateY(0px) scale(1)' }
+    ], { duration: 550, easing: 'cubic-bezier(.22,1,.36,1)' });
+  }
+  frameStage() {
+    if (this.props.embedded) return { display: 'contents', minH: '0px', pad: '0px', bg: 'transparent', justify: 'stretch' };
+    return { display: 'grid', minH: '100vh', pad: '24px', bg: '#13202E', justify: 'center' };
+  }
+  renderVals() { return Object.assign(this.baseVals(), { st: this.frameStage() }); }
+  baseVals() {
+    return {
+      href: this.props.href ?? '#contact',
+      label: this.props.label ?? 'שלחו לי אפיון',
+      liftClass: this.state.lifted ? 'lifted' : '',
+      bubbles: this.state.bubbles,
+      setEl: this.setEl,
+      down: (e) => {
+        if (!this.motionOn()) return;
+        this.setState({ lifted: true });
+        this.makeBubbles(e);
+      },
+      up: () => {
+        if (!this.state.lifted) return;
+        this.setState({ lifted: false });
+        this.drop();
+      },
+      cancel: () => {
+        if (this.state.lifted) this.setState({ lifted: false });
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>
