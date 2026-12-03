@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>כותרת שמתפענחת</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<link rel="stylesheet" href="./assets/1b3576f427aaeced93d36076edcf6bea.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@200;400;700&amp;family=IBM+Plex+Mono:wght@400&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="display: {{st.display}}; min-height: {{st.minH}}; padding: {{st.pad}}; background: {{st.bg}}; box-sizing: border-box; align-content: center; justify-items: {{st.justify}}">
+<div dir="rtl" class="fx" ref="{{setEl}}" style="width: 100%; font-family: 'IBM Plex Sans Hebrew', system-ui, sans-serif; color: #E9EEF2">
+<h2 style="margin: 0; font-weight: 700; font-size: clamp(32px, 4.4vw, 52px); line-height: 1.2"><span class="sr-only">{{text}}</span><span aria-hidden="true" style="white-space: pre-wrap"><sc-if value="{{scrambling}}" hint-placeholder-val="{{ false }}"><sc-for list="{{chars}}" as="c" hint-placeholder-count="6"><span style="opacity: {{c.op}}; color: {{c.color}}">{{c.ch}}</span></sc-for></sc-if><sc-if value="{{plain}}" hint-placeholder-val="{{ true }}">{{text}}</sc-if></span></h2>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"text":{"editor":"text","default":"פרויקטים"},"motion":{"editor":"boolean","default":true},"$preview":{"width":520,"height":180}}'>
+class Component extends DCLogic {
+  state = { chars: null };
+  el = null;
+  setEl = (el) => { this.el = el; };
+  text() { return this.props.text ?? 'פרויקטים'; }
+  motionOn() {
+    let reduce = false;
+    try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+    return this.props.motion !== false && !reduce;
+  }
+  componentDidMount() {
+    if (!this.el || typeof IntersectionObserver === 'undefined') return;
+    this.io = new IntersectionObserver((entries) => {
+      if (entries[0].isIntersecting) {
+        this.io.disconnect();
+        if (this.motionOn()) this.run();
+      }
+    }, { threshold: 0.6 });
+    this.io.observe(this.el);
+  }
+  componentWillUnmount() {
+    if (this.io) this.io.disconnect();
+    cancelAnimationFrame(this.raf);
+  }
+  run() {
+    const arr = Array.from(this.text());
+    const glyphs = 'אבגדהוזחטיכלמנסעפצקרשת';
+    const t0 = performance.now();
+    const speed = 45;
+    const tick = (now) => {
+      const passed = now - t0;
+      let all = true;
+      const chars = arr.map((ch, i) => {
+        if (ch === ' ' || passed >= i * speed + 380) return { ch: ch, op: 1, color: 'inherit' };
+        all = false;
+        return { ch: glyphs[Math.floor(Math.random() * glyphs.length)], op: 0.4, color: '#2EC4AE' };
+      });
+      if (all || !this.motionOn()) { this.setState({ chars: null }); return; }
+      this.setState({ chars: chars });
+      this.raf = requestAnimationFrame(tick);
+    };
+    this.raf = requestAnimationFrame(tick);
+  }
+  frameStage() {
+    if (this.props.embedded) return { display: 'contents', minH: '0px', pad: '0px', bg: 'transparent', justify: 'stretch' };
+    return { display: 'grid', minH: '100vh', pad: '24px 32px', bg: '#13202E', justify: 'stretch' };
+  }
+  renderVals() { return Object.assign(this.baseVals(), { st: this.frameStage() }); }
+  baseVals() {
+    const scrambling = Array.isArray(this.state.chars);
+    return {
+      text: this.text(),
+      chars: this.state.chars || [],
+      scrambling: scrambling,
+      plain: !scrambling,
+      setEl: this.setEl
+    };
+  }
+}
+</script>
+</body>
+</html>
