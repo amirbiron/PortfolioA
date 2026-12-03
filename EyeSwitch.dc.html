@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>מתג עיניים — אנימציות פועלות או כבויות</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<link rel="stylesheet" href="./assets/1b3576f427aaeced93d36076edcf6bea.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@200;400;700&amp;family=IBM+Plex+Mono:wght@400&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="display: {{st.display}}; min-height: {{st.minH}}; padding: {{st.pad}}; background: {{st.bg}}; box-sizing: border-box; align-content: center; justify-items: {{st.justify}}">
+<div dir="rtl" class="fx" style="display: inline-flex; align-items: center; gap: 10px; padding: 4px; font-family: 'IBM Plex Sans Hebrew', system-ui, sans-serif; color: #E9EEF2">
+<span aria-hidden="true" style="font-size: 14px; color: #A3B3C2">אנימציות</span>
+<button type="button" role="switch" aria-checked="{{on}}" aria-label="אנימציות" class="eye-track" onClick="{{toggle}}" onPointerDown="{{wake}}" onPointerUp="{{sleepLater}}" onPointerLeave="{{sleep}}" onFocus="{{wake}}" onBlur="{{sleep}}" style="position: relative; flex: none; width: 64px; height: 38px; border-radius: 999px; border: 1px solid {{trackBorder}}; background: {{trackBg}}">
+<span class="eye-thumb" style="position: absolute; top: 3px; inset-inline-start: 4px; width: 30px; height: 30px; transform: translateX({{thumbX}}px)">
+<span ref="{{setSquash}}" style="display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #2EC4AE">
+<svg width="20" height="12" viewBox="0 0 20 12" aria-hidden="true">
+<g class="eye-lids" style="transform: scaleY({{lid}})">
+<ellipse cx="6" cy="6" rx="3.4" ry="4.6" fill="#F4FBFA"></ellipse>
+<ellipse cx="14" cy="6" rx="3.4" ry="4.6" fill="#F4FBFA"></ellipse>
+<circle class="eye-pupil" cx="6" cy="6" r="1.7" fill="#13202E" style="transform: translateX({{px}}px)"></circle>
+<circle class="eye-pupil" cx="14" cy="6" r="1.7" fill="#13202E" style="transform: translateX({{px}}px)"></circle>
+</g>
+</svg>
+</span>
+</span>
+</button>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"checked":{"editor":"boolean","default":true},"onChange":{"editor":null},"$preview":{"width":280,"height":180}}'>
+class Component extends DCLogic {
+  state = { local: null, awake: false };
+  sq = null;
+  setSquash = (el) => { this.sq = el; };
+  isOn() {
+    const p = this.props.checked;
+    if (typeof p === 'boolean') return p;
+    return this.state.local === null ? true : this.state.local;
+  }
+  reduced() {
+    try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; }
+  }
+  componentWillUnmount() { clearTimeout(this.t); }
+  frameStage() {
+    if (this.props.embedded) return { display: 'contents', minH: '0px', pad: '0px', bg: 'transparent', justify: 'stretch' };
+    return { display: 'grid', minH: '100vh', pad: '24px', bg: '#13202E', justify: 'center' };
+  }
+  renderVals() { return Object.assign(this.baseVals(), { st: this.frameStage() }); }
+  baseVals() {
+    const on = this.isOn();
+    const awake = this.state.awake;
+    return {
+      on: on,
+      thumbX: on ? -24 : 0,
+      lid: awake ? 1 : 0.12,
+      px: awake ? (on ? -1.4 : 1.4) : 0,
+      trackBg: on ? 'rgba(46,196,174,.22)' : '#1A2B3C',
+      trackBorder: on ? 'rgba(46,196,174,.55)' : '#2C4258',
+      toggle: () => {
+        const next = !on;
+        this.setState({ local: next, awake: true });
+        if (typeof this.props.onChange === 'function') this.props.onChange(next);
+        if (!this.reduced() && this.sq && this.sq.animate) {
+          this.sq.animate([
+            { transform: 'scale(1, 1)' },
+            { transform: 'scale(1.12, .82)', offset: 0.35 },
+            { transform: 'scale(.94, 1.08)', offset: 0.7 },
+            { transform: 'scale(1, 1)' }
+          ], { duration: 450, easing: 'ease-out' });
+        }
+        clearTimeout(this.t);
+        this.t = setTimeout(() => this.setState({ awake: false }), 650);
+      },
+      wake: () => { clearTimeout(this.t); this.setState({ awake: true }); },
+      sleep: () => { clearTimeout(this.t); this.setState({ awake: false }); },
+      sleepLater: () => {
+        clearTimeout(this.t);
+        this.t = setTimeout(() => this.setState({ awake: false }), 650);
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>
