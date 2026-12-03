@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>מכונת כתיבה</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<link rel="stylesheet" href="./assets/1b3576f427aaeced93d36076edcf6bea.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@200;400;700&amp;family=IBM+Plex+Mono:wght@400&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="display: {{st.display}}; min-height: {{st.minH}}; padding: {{st.pad}}; background: {{st.bg}}; box-sizing: border-box; align-content: center; justify-items: {{st.justify}}">
+<div dir="rtl" class="fx" style="width: 100%; padding: 12px 0; font-family: 'IBM Plex Sans Hebrew', system-ui, sans-serif; color: #E9EEF2">
+<p style="margin: 0; min-height: 1.5em; text-align: center; font-size: clamp(20px, 2.6vw, 28px); font-weight: 700; line-height: 1.5"><span class="sr-only">{{full}}</span><span aria-hidden="true">{{shown}}</span><span aria-hidden="true" class="tw-caret"></span></p>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"motion":{"editor":"boolean","default":true},"lines":{"editor":null},"$preview":{"width":720,"height":180}}'>
+class Component extends DCLogic {
+  state = { i: 0, len: 0, gap: false };
+  lines() {
+    const l = this.props.lines;
+    if (Array.isArray(l) && l.length) return l;
+    return [
+      'בוט שעונה ללקוחות גם בשתיים בלילה.',
+      'סוכן שמנהל שיחות כשאתה לא זמין.',
+      'הצעת מחיר ממותגת מתיאור חופשי.',
+      'אנימציה היא לא קישוט - היא שפה.'
+    ];
+  }
+  motionOn() {
+    let reduce = false;
+    try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+    return this.props.motion !== false && !reduce;
+  }
+  step = () => {
+    const lines = this.lines();
+    const s = this.state;
+    const full = lines[s.i % lines.length] || '';
+    if (!this.motionOn()) {
+      this.setState({ i: (s.i + 1) % lines.length, len: 0, gap: false });
+      this.t = setTimeout(this.step, 3000);
+      return;
+    }
+    let next;
+    let delay;
+    if (s.gap) {
+      next = { i: (s.i + 1) % lines.length, len: 0, gap: false };
+      delay = 55;
+    } else if (s.len < full.length) {
+      next = { len: s.len + 1 };
+      delay = s.len + 1 < full.length ? 55 : 1800;
+    } else {
+      next = { len: 0, gap: true };
+      delay = 250;
+    }
+    this.setState(next);
+    this.t = setTimeout(this.step, delay);
+  };
+  componentDidMount() {
+    this.t = setTimeout(this.step, this.motionOn() ? 55 : 3000);
+  }
+  componentDidUpdate(prev) {
+    if (prev.motion !== this.props.motion) {
+      clearTimeout(this.t);
+      this.setState({ len: 0, gap: false });
+      this.t = setTimeout(this.step, this.motionOn() ? 55 : 3000);
+    }
+  }
+  componentWillUnmount() { clearTimeout(this.t); }
+  frameStage() {
+    if (this.props.embedded) return { display: 'contents', minH: '0px', pad: '0px', bg: 'transparent', justify: 'stretch' };
+    return { display: 'grid', minH: '100vh', pad: '24px', bg: '#13202E', justify: 'stretch' };
+  }
+  renderVals() { return Object.assign(this.baseVals(), { st: this.frameStage() }); }
+  baseVals() {
+    const lines = this.lines();
+    const full = lines[this.state.i % lines.length] || '';
+    return { full: full, shown: this.motionOn() ? full.slice(0, this.state.len) : full };
+  }
+}
+</script>
+</body>
+</html>
