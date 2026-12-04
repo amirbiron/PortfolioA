@@ -55,26 +55,30 @@ html{scroll-behavior:smooth}
 </div>
 </section>
 <section id="services">
-<div style="max-width: 1200px; margin: 0 auto; padding: 80px 24px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
-<div style="flex: 1 1 340px; min-width: 0">
+<div style="max-width: 1200px; margin: 0 auto; padding: 80px 24px">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 48px">
+<div style="flex: 1 1 320px; min-width: 0">
 <dc-import embedded="{{ true }}" name="ScrambleHeading" text="מה אני בונה" motion="{{motion}}" hint-size="100%,64px"></dc-import>
-<p style="margin: 12px 0 0; max-width: 520px">מפתח עצמאי, תחת המותג "אוטומציה בקלות". בניתי עד היום עשרות בוטים, ובכל פרויקט אני מתאים את הפתרון לצרכים של העסק. עובדים יחד בצ'אט או בזום, עד שהפתרון מתאים לכם.</p>
-<p style="margin: 16px 0 0; color: #A3B3C2; max-width: 520px">בחרו שירות מהחפיסה, והוא יעבור לטופס יצירת הקשר.</p>
 </div>
-<div style="flex: 1 1 440px; min-width: 0">
-<dc-import embedded="{{ true }}" name="FanDrawer" motion="{{motion}}" value="{{topic}}" on-pick="{{pickTopic}}" hint-size="100%,520px"></dc-import>
+<div style="flex: 1 1 440px; min-width: 0; max-width: 600px">
+<p style="margin: 0">מפתח עצמאי, תחת המותג "אוטומציה בקלות". בניתי עד היום עשרות בוטים, ובכל פרויקט אני מתאים את הפתרון לצרכים של העסק. עובדים יחד בצ'אט או בזום, עד שהפתרון מתאים לכם.</p>
+<p style="margin: 12px 0 0; color: #A3B3C2">בחרו שירות, והוא יעבור לטופס יצירת הקשר.</p>
+</div>
+</div>
+<div style="margin-top: 40px">
+<dc-import embedded="{{ true }}" name="ServiceCards" motion="{{motion}}" value="{{topic}}" on-pick="{{pickTopic}}" hint-size="100%,420px"></dc-import>
 </div>
 </div>
 </section>
 <section id="process" style="background: #0F1A26">
-<div style="max-width: 1200px; margin: 0 auto; padding: 80px 24px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
+<div style="max-width: 1200px; margin: 0 auto; padding: 80px 24px">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 48px; margin-bottom: 40px">
 <div style="flex: 1 1 320px; min-width: 0">
 <dc-import embedded="{{ true }}" name="ScrambleHeading" text="תהליך עבודה" motion="{{motion}}" hint-size="100%,64px"></dc-import>
-<p style="margin: 12px 0 0; color: #A3B3C2; max-width: 460px">שישה שלבים, מהאפיון ועד הליווי אחרי המסירה. גוררים את הכרטיס הצידה, או לוחצים על "השלב הבא".</p>
 </div>
-<div style="flex: 1 1 460px; min-width: 0">
-<dc-import embedded="{{ true }}" name="SwipeStack" motion="{{motion}}" hint-size="100%,540px"></dc-import>
+<p style="flex: 1 1 440px; min-width: 0; max-width: 600px; margin: 0; color: #A3B3C2">שישה שלבים, מהאפיון ועד הליווי אחרי המסירה. לוחצים על שלב, או על "השלב הבא".</p>
 </div>
+<dc-import embedded="{{ true }}" name="ProcessTimeline" motion="{{motion}}" hint-size="100%,420px"></dc-import>
 </div>
 </section>
 <section id="contact">
@@ -89,7 +93,7 @@ html{scroll-behavior:smooth}
 </ul>
 </div>
 <div style="flex: 1 1 460px; min-width: 0">
-<dc-import embedded="{{ true }}" name="AquariumForm" motion="{{motion}}" topic="{{topic}}" on-clear-topic="{{clearTopic}}" hint-size="100%,700px"></dc-import>
+<dc-import embedded="{{ true }}" name="ContactChat" motion="{{motion}}" topic="{{topic}}" on-clear-topic="{{clearTopic}}" hint-size="100%,760px"></dc-import>
 </div>
 </div>
 </section>

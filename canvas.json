@@ -11,21 +11,12 @@
       "is_interactive": true
     },
     {
-      "file": "AuroraBlob.dc.html",
+      "file": "ChatDemo.dc.html",
       "x": 1560,
       "y": 0,
-      "w": 560,
-      "h": 560,
-      "title": "בלוב אורורה (WebGL)",
-      "is_interactive": true
-    },
-    {
-      "file": "Typewriter.dc.html",
-      "x": 2200,
-      "y": 0,
-      "w": 720,
-      "h": 180,
-      "title": "מכונת כתיבה",
+      "w": 480,
+      "h": 620,
+      "title": "שיחת בוט לדוגמה",
       "is_interactive": true
     },
     {
@@ -74,30 +65,30 @@
       "is_interactive": true
     },
     {
-      "file": "FanDrawer.dc.html",
+      "file": "ServiceCards.dc.html",
       "x": 1560,
       "y": 2440,
-      "w": 800,
-      "h": 640,
-      "title": "מניפת שירותים",
+      "w": 1100,
+      "h": 520,
+      "title": "כרטיסי שירות",
       "is_interactive": true
     },
     {
-      "file": "SwipeStack.dc.html",
-      "x": 2440,
+      "file": "ProcessTimeline.dc.html",
+      "x": 3140,
       "y": 2440,
-      "w": 640,
-      "h": 640,
-      "title": "חפיסת תהליך העבודה",
+      "w": 1000,
+      "h": 520,
+      "title": "ציר תהליך העבודה",
       "is_interactive": true
     },
     {
-      "file": "AquariumForm.dc.html",
+      "file": "ContactChat.dc.html",
       "x": 1560,
       "y": 3200,
-      "w": 800,
-      "h": 840,
-      "title": "טופס אקווריום",
+      "w": 640,
+      "h": 900,
+      "title": "יצירת קשר בסגנון צ'אט",
       "is_interactive": true
     }
   ],

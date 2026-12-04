@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>כרטיסי שירות</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<link rel="stylesheet" href="./assets/1b3576f427aaeced93d36076edcf6bea.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@200;400;700&amp;family=IBM+Plex+Mono:wght@400&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="display: {{st.display}}; min-height: {{st.minH}}; padding: {{st.pad}}; background: {{st.bg}}; box-sizing: border-box; align-content: center; justify-items: {{st.justify}}">
+<div dir="rtl" class="fx" style="width: 100%; font-family: 'IBM Plex Sans Hebrew', system-ui, sans-serif; color: #E9EEF2">
+<ul class="svc-grid" aria-label="שירותים">
+<sc-for list="{{cards}}" as="c" hint-placeholder-count="8">
+<li style="display: contents">
+<button type="button" class="svc-card {{c.cls}}" aria-pressed="{{c.selected}}" onClick="{{c.pick}}">
+<span class="svc-icon" aria-hidden="true">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{c.icon}}"></path></svg>
+</span>
+<span style="min-width: 0">
+<span class="svc-title">{{c.label}}</span>
+<span class="svc-desc">{{c.desc}}</span>
+</span>
+<sc-if value="{{c.selected}}" hint-placeholder-val="{{ false }}"><span class="svc-check" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span></sc-if>
+</button>
+</li>
+</sc-for>
+</ul>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"motion":{"editor":"boolean","default":true},"value":{"editor":null},"onPick":{"editor":null},"$preview":{"width":1100,"height":520}}'>
+class Component extends DCLogic {
+  state = { local: '' };
+  motionOn() {
+    let reduce = false;
+    try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+    return this.props.motion !== false && !reduce;
+  }
+  // תווית, תיאור של שורה אחת ונתיב האייקון. כרטיס "משהו אחר" לא קובע נושא, ורק מוביל לטופס
+  services() {
+    return [
+      { label: 'בוט לוואטסאפ ולטלגרם', desc: 'עונה ללקוחות, קובע תורים ושולח תזכורות, גם מחוץ לשעות הפעילות.', icon: 'M21 12a8 8 0 0 1-11.8 7L3 21l2-6.2A8 8 0 1 1 21 12z' },
+      { label: "צ'אטבוט AI לעסק", desc: 'לומד את המידע של העסק ועונה עליו בשפה טבעית.', icon: 'M12 3l1.9 5.6 5.6 1.4-5.6 1.9L12 17.5l-1.9-5.6-5.6-1.9 5.6-1.4zM19 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z' },
+      { label: 'אוטומציות בהתאמה אישית', desc: 'משימות שחוזרות על עצמן רצות לבד: טפסים, דוחות והעברת מידע בין מערכות.', icon: 'M3 12h4l2.5-6 5 12 2.5-6H21' },
+      { label: 'מערכת CRM בהתאמה אישית', desc: 'לידים, לקוחות ופניות במקום אחד, לפי איך שהעסק שלך עובד.', icon: 'M16 19v-1a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v1M9.5 10a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7M21 19v-1a4 4 0 0 0-3-3.9M16 3.1a3.5 3.5 0 0 1 0 6.8' },
+      { label: 'פאנל ניהול לאתר', desc: 'ממשק פשוט לעדכן תוכן, מוצרים והזמנות, בלי לגעת בקוד.', icon: 'M3 4h18v16H3zM3 9h18M9 9v11' },
+      { label: 'דף נחיתה', desc: 'עמוד אחד ממוקד שמסביר את ההצעה שלך ומביא פניות.', icon: 'M5 3h14v18H5zM9 8h6M9 12h6M9 16h4' },
+      { label: 'אתר פורטפוליו', desc: 'אתר שמציג את העבודות שלך, כמו זה שאתם קוראים עכשיו.', icon: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z' },
+      { label: 'משהו אחר', desc: 'לא מצאתם? ספרו לי בטופס מה צריך.', icon: 'M12 5v14M5 12h14', other: true }
+    ];
+  }
+  current() {
+    return typeof this.props.value === 'string' ? this.props.value : this.state.local;
+  }
+  pick(s) {
+    const value = s.other ? '' : s.label;
+    this.setState({ local: value });
+    if (typeof this.props.onPick === 'function') this.props.onPick(value);
+    // הנושא עובר לטופס, והעמוד גולל אליו כדי שיהיה ברור לאן
+    const target = document.getElementById('contact');
+    if (target && target.scrollIntoView) target.scrollIntoView({ behavior: this.motionOn() ? 'smooth' : 'auto', block: 'start' });
+  }
+  frameStage() {
+    if (this.props.embedded) return { display: 'contents', minH: '0px', pad: '0px', bg: 'transparent', justify: 'stretch' };
+    return { display: 'grid', minH: '100vh', pad: '40px', bg: '#13202E', justify: 'stretch' };
+  }
+  renderVals() { return Object.assign(this.baseVals(), { st: this.frameStage() }); }
+  baseVals() {
+    const cur = this.current();
+    return {
+      cards: this.services().map((s) => {
+        const selected = !s.other && s.label === cur;
+        return {
+          label: s.label, desc: s.desc, icon: s.icon, selected: selected,
+          cls: (selected ? 'is-selected' : '') + (s.other ? ' is-other' : ''),
+          pick: () => this.pick(s)
+        };
+      })
+    };
+  }
+}
+</script>
+</body>
+</html>

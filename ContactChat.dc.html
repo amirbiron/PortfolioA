@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>יצירת קשר בסגנון צ'אט</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<link rel="stylesheet" href="./assets/1b3576f427aaeced93d36076edcf6bea.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@200;400;700&amp;family=IBM+Plex+Mono:wght@400&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="display: {{st.display}}; min-height: {{st.minH}}; padding: {{st.pad}}; background: {{st.bg}}; box-sizing: border-box; align-content: center; justify-items: {{st.justify}}">
+<div dir="rtl" class="fx" style="width: 100%; font-family: 'IBM Plex Sans Hebrew', system-ui, sans-serif; color: #E9EEF2; font-size: 16px; line-height: 1.6">
+<div class="chat-window">
+<div class="chat-head">
+<span class="chat-avatar" aria-hidden="true">א</span>
+<span style="flex: 1; min-width: 0">
+<span style="display: block; font-size: 16px; font-weight: 700; line-height: 1.3">אמיר בירון</span>
+<span style="display: block; font-size: 13px; line-height: 1.4; color: #A3B3C2">אוטומציה בקלות</span>
+</span>
+</div>
+<div class="chat-body" role="log" aria-live="polite" aria-label="השיחה">
+<sc-for list="{{thread}}" as="m" hint-placeholder-count="1">
+<div class="chat-row {{m.side}}">
+<div class="chat-bubble {{m.side}}" ref="{{m.ref}}">
+<span style="white-space: pre-line">{{m.text}}</span>
+<sc-if value="{{m.hasTime}}" hint-placeholder-val="{{ false }}"><span class="chat-meta fx-mono">{{m.time}}<sc-if value="{{m.mine}}" hint-placeholder-val="{{ false }}"><svg width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 5.5l3 3L10 1.5M6.5 8.5l.5.5L15 1.5"></path></svg></sc-if></span></sc-if>
+</div>
+</div>
+</sc-for>
+</div>
+<form ref="{{setForm}}" onSubmit="{{submit}}" noValidate="{{ true }}" class="chat-composer">
+<div class="chat-fields">
+<div>
+<label for="cc-name" class="chat-label">שם</label>
+<input id="cc-name" class="chat-field" type="text" autoComplete="name" value="{{name}}" onChange="{{onName}}" aria-invalid="{{nameBad}}" aria-describedby="cc-name-err">
+<sc-if value="{{nameBad}}" hint-placeholder-val="{{ false }}"><p id="cc-name-err" class="chat-err">כתבו שם</p></sc-if>
+</div>
+<div>
+<label for="cc-contact" class="chat-label">איך לחזור אליך</label>
+<input id="cc-contact" class="chat-field" type="text" placeholder="טלפון, מייל או טלגרם" value="{{contact}}" onChange="{{onContact}}" aria-invalid="{{contactBad}}" aria-describedby="cc-contact-err">
+<sc-if value="{{contactBad}}" hint-placeholder-val="{{ false }}"><p id="cc-contact-err" class="chat-err">כתבו טלפון, מייל או טלגרם</p></sc-if>
+</div>
+</div>
+<div>
+<label for="cc-topic" class="chat-label">נושא</label>
+<sc-if value="{{hasChip}}" hint-placeholder-val="{{ false }}">
+<span ref="{{setChip}}" class="chat-chip">
+<span id="cc-topic">{{topic}}</span>
+<button type="button" aria-label="הסרת הנושא" onClick="{{clearChip}}" class="chat-chip-x">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+</button>
+</span>
+</sc-if>
+<sc-if value="{{noChip}}" hint-placeholder-val="{{ true }}">
+<input id="cc-topic" class="chat-field" type="text" placeholder="בוט לוואטסאפ" value="{{topicText}}" onChange="{{onTopic}}">
+</sc-if>
+</div>
+<div>
+<label for="cc-msg" class="chat-label">מה צריך לבנות</label>
+<textarea id="cc-msg" class="chat-field" rows="4" value="{{msg}}" onChange="{{onMsg}}" aria-invalid="{{msgBad}}" aria-describedby="cc-msg-err" style="resize: vertical; min-height: 110px"></textarea>
+<sc-if value="{{msgBad}}" hint-placeholder-val="{{ false }}"><p id="cc-msg-err" class="chat-err">כתבו בכמה מילים מה צריך לבנות</p></sc-if>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px">
+<button type="submit" class="btn-primary chat-send" disabled="{{sending}}">
+<sc-if value="{{sending}}" hint-placeholder-val="{{ false }}"><span class="orbit" aria-hidden="true"><i></i><i></i><i></i></span><span>שולח…</span></sc-if>
+<sc-if value="{{idle}}" hint-placeholder-val="{{ true }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5L21 3l-6.5 18-3.5-7.5L3 11.5z"></path><path d="M11 13.5L21 3"></path></svg><span>שליחה</span></sc-if>
+</button>
+<sc-if value="{{hasError}}" hint-placeholder-val="{{ false }}"><p role="alert" class="chat-err" style="margin: 0; flex: 1 1 220px">{{errorText}}</p></sc-if>
+</div>
+</form>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"motion":{"editor":"boolean","default":true},"topic":{"editor":null},"onClearTopic":{"editor":null},"endpoint":{"editor":null},"$preview":{"width":640,"height":900}}'>
+class Component extends DCLogic {
+  state = {
+    name: '', contact: '', topicText: '', msg: '', localTopic: '',
+    tried: false, sending: false, error: '',
+    thread: [{ id: 'hello', side: 'bot', text: 'היי! 👋 ספרו לי מה צריך לבנות, ואחזור אליכם.', time: '' }]
+  };
+  form = null;
+  seen = {};
+  seq = 0;
+  setForm = (el) => { this.form = el; };
+  setChip = (el) => {
+    if (el && el.animate && this.motionOn() && this.chipAnimFor !== this.topicValue()) {
+      this.chipAnimFor = this.topicValue();
+      el.animate([{ transform: 'scale(.3) rotate(-8deg)', opacity: 0 }, { transform: 'scale(1.06) rotate(1deg)', opacity: 1, offset: 0.7 }, { transform: 'none', opacity: 1 }], { duration: 480, easing: 'cubic-bezier(.22,1,.36,1)' });
+    }
+  };
+  // השרת של amirbiron.com מעביר את הפנייה לטלגרם. הוא מאשר בקשות מהכתובת של האתר הזה (CORS)
+  endpoint() {
+    return typeof this.props.endpoint === 'string' && this.props.endpoint ? this.props.endpoint : 'https://amirbiron.com/api/contact';
+  }
+  motionOn() {
+    let reduce = false;
+    try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+    return this.props.motion !== false && !reduce;
+  }
+  topicValue() {
+    return typeof this.props.topic === 'string' ? this.props.topic : this.state.localTopic;
+  }
+  componentWillUnmount() {
+    clearTimeout(this.replyT);
+    if (this.abort) this.abort.abort();
+  }
+  now() {
+    try { return new Date().toLocaleTimeString('he-IL', { hour: '2-digit', minute: '2-digit' }); } catch (e) { return ''; }
+  }
+  enter(id, el) {
+    if (!el || this.seen[id]) return;
+    this.seen[id] = true;
+    if (!el.animate || !this.motionOn()) return;
+    el.animate([{ opacity: 0, transform: 'translateY(10px) scale(.96)' }, { opacity: 1, transform: 'none' }], { duration: 320, easing: 'cubic-bezier(.22,1,.36,1)' });
+  }
+  shake() {
+    if (this.form && this.form.animate && this.motionOn()) {
+      this.form.animate([{ transform: 'translateX(0px)' }, { transform: 'translateX(-8px)' }, { transform: 'translateX(7px)' }, { transform: 'translateX(-5px)' }, { transform: 'translateX(3px)' }, { transform: 'translateX(0px)' }], { duration: 420 });
+    }
+  }
+  async send() {
+    const s = this.state;
+    const topic = (this.topicValue() || s.topicText).trim();
+    const body = { name: s.name.trim(), email: s.contact.trim(), topic: topic, message: s.msg.trim() };
+    // השרת יושב בתוכנית החינמית של Render, והבקשה הראשונה אחרי שינה יכולה לקחת עשרות שניות
+    this.abort = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    const timer = setTimeout(() => { if (this.abort) this.abort.abort(); }, 60000);
+    let errorText = '';
+    try {
+      const res = await fetch(this.endpoint(), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body),
+        signal: this.abort ? this.abort.signal : undefined
+      });
+      if (res.status === 429) errorText = 'נשלחו כמה הודעות ברצף. נסו שוב בעוד דקה.';
+      else if (!res.ok) errorText = 'ההודעה לא נשלחה. נסו שוב, או כתבו לי ישירות במייל או בטלגרם.';
+    } catch (e) {
+      errorText = 'ההודעה לא נשלחה, כי אין חיבור לשרת. נסו שוב, או כתבו לי ישירות במייל או בטלגרם.';
+    }
+    clearTimeout(timer);
+    if (errorText) { this.setState({ sending: false, error: errorText }); return; }
+    // הצלחה: ההודעה נכנסת לשיחה, השדות מתרוקנים, ואחרי רגע מגיעה תשובה
+    const id = 'sent' + (++this.seq);
+    this.setState((st) => ({
+      sending: false, error: '', name: '', contact: '', topicText: '', msg: '', localTopic: '',
+      thread: st.thread.concat([{ id: id, side: 'me', text: body.message, time: this.now() }])
+    }));
+    this.chipAnimFor = null;
+    if (typeof this.props.onClearTopic === 'function') this.props.onClearTopic();
+    this.replyT = setTimeout(() => {
+      this.setState((st) => ({ thread: st.thread.concat([{ id: id + 'r', side: 'bot', text: 'קיבלתי, תודה! אחזור אליך בהקדם.', time: this.now() }]) }));
+    }, this.motionOn() ? 700 : 0);
+  }
+  frameStage() {
+    if (this.props.embedded) return { display: 'contents', minH: '0px', pad: '0px', bg: 'transparent', justify: 'stretch' };
+    return { display: 'grid', minH: '100vh', pad: '40px', bg: '#13202E', justify: 'stretch' };
+  }
+  renderVals() { return Object.assign(this.baseVals(), { st: this.frameStage() }); }
+  baseVals() {
+    const s = this.state;
+    const topic = this.topicValue();
+    return {
+      thread: s.thread.map((m) => ({
+        side: m.side, mine: m.side === 'me', text: m.text, time: m.time, hasTime: !!m.time,
+        ref: (el) => { if (m.id !== 'hello') this.enter(m.id, el); }
+      })),
+      name: s.name,
+      contact: s.contact,
+      topicText: s.topicText,
+      msg: s.msg,
+      topic: topic,
+      hasChip: !!topic,
+      noChip: !topic,
+      nameBad: s.tried && !s.name.trim(),
+      contactBad: s.tried && !s.contact.trim(),
+      msgBad: s.tried && !s.msg.trim(),
+      sending: s.sending,
+      idle: !s.sending,
+      hasError: !!s.error,
+      errorText: s.error,
+      onName: (e) => this.setState({ name: e.target.value }),
+      onContact: (e) => this.setState({ contact: e.target.value }),
+      onTopic: (e) => this.setState({ topicText: e.target.value }),
+      onMsg: (e) => this.setState({ msg: e.target.value }),
+      clearChip: () => {
+        this.chipAnimFor = null;
+        this.setState({ localTopic: '' });
+        if (typeof this.props.onClearTopic === 'function') this.props.onClearTopic();
+      },
+      submit: (e) => {
+        if (e && e.preventDefault) e.preventDefault();
+        if (s.sending) return;
+        if (!s.name.trim() || !s.contact.trim() || !s.msg.trim()) {
+          this.setState({ tried: true });
+          this.shake();
+          return;
+        }
+        this.setState({ sending: true, tried: false, error: '' });
+        this.send();
+      },
+      setForm: this.setForm,
+      setChip: this.setChip
+    };
+  }
+}
+</script>
+</body>
+</html>
