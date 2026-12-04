@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>שיחה לדוגמה עם בוט</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<link rel="stylesheet" href="./assets/1b3576f427aaeced93d36076edcf6bea.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@200;400;700&amp;family=IBM+Plex+Mono:wght@400&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="display: {{st.display}}; min-height: {{st.minH}}; padding: {{st.pad}}; background: {{st.bg}}; box-sizing: border-box; align-content: center; justify-items: {{st.justify}}">
+<div dir="rtl" class="fx" ref="{{setRoot}}" style="width: 100%; max-width: 420px; margin: 0 auto; font-family: 'IBM Plex Sans Hebrew', system-ui, sans-serif; color: #E9EEF2">
+<div class="chat-window" role="group" aria-label="שיחה לדוגמה בין לקוחה לבוט של מכון יופי, בשתיים בלילה">
+<div class="chat-head">
+<span class="chat-avatar" aria-hidden="true">ד</span>
+<span style="flex: 1; min-width: 0">
+<span style="display: block; font-size: 16px; font-weight: 700; line-height: 1.3">מכון היופי של דנה</span>
+<span style="display: flex; align-items: center; gap: 6px; font-size: 13px; line-height: 1.4; color: #A3B3C2"><span class="chat-online" aria-hidden="true"></span>בוט, עונה עכשיו</span>
+</span>
+<span class="chat-clock" aria-label="השעה 02:14 בלילה">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"></path></svg>
+<span class="fx-mono" aria-hidden="true">02:14</span>
+</span>
+</div>
+<div class="chat-body">
+<sc-for list="{{msgs}}" as="m" hint-placeholder-count="4">
+<div class="chat-row {{m.side}}">
+<sc-if value="{{m.typing}}" hint-placeholder-val="{{ false }}"><div class="chat-bubble bot chat-typing" role="img" aria-label="הבוט מקליד"><i></i><i></i><i></i></div></sc-if>
+<div class="chat-bubble {{m.side}}" ref="{{m.ref}}" aria-hidden="{{m.hidden}}" style="visibility: {{m.vis}}">
+<span style="white-space: pre-line">{{m.text}}</span>
+<span class="chat-meta fx-mono">{{m.time}}<sc-if value="{{m.mine}}" hint-placeholder-val="{{ false }}"><svg width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 5.5l3 3L10 1.5M6.5 8.5l.5.5L15 1.5"></path></svg></sc-if></span>
+<sc-if value="{{m.hasChoices}}" hint-placeholder-val="{{ false }}">
+<span class="chat-choices">
+<sc-for list="{{m.choices}}" as="c" hint-placeholder-count="0"><span class="chat-choice {{c.cls}}">{{c.label}}</span></sc-for>
+</span>
+</sc-if>
+</div>
+</div>
+</sc-for>
+</div>
+</div>
+<p style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin: 14px 4px 0; font-size: 14px; line-height: 1.6; color: #A3B3C2">
+<span>שיחה לדוגמה עם בוט הדמו.</span>
+<a class="fx-ext" href="https://t.me/ai_business2U_bot" target="_blank" rel="noopener">לנסות אותו בטלגרם</a>
+<sc-if value="{{done}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{replay}}" style="color: #A3B3C2; text-decoration: underline; text-underline-offset: 3px; min-height: 32px">להריץ שוב</button></sc-if>
+</p>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"motion":{"editor":"boolean","default":true},"$preview":{"width":480,"height":620}}'>
+class Component extends DCLogic {
+  state = { n: 0, started: false };
+  root = null;
+  seen = {};
+  setRoot = (el) => { this.root = el; };
+  // ההודעות בסדר הופעתן. כולן נמצאות בפריסה מההתחלה, כדי שגובה החלון ייקבע לפי התוכן בכל רוחב, בלי קפיצות ובלי חיתוך
+  messages() {
+    return [
+      { id: 'q1', side: 'me', text: 'היי, יש תור לטיפול פנים מחר?', time: '02:14' },
+      { id: 'a1', side: 'bot', text: 'היי! 😊 מחר יש תורים פנויים לטיפול פנים. מה מתאים לך?', time: '02:14', choices: ['10:00', '12:30', '16:00'] },
+      { id: 'q2', side: 'me', text: '12:30', time: '02:15' },
+      { id: 'a2', side: 'bot', text: '✅ קבעתי לך טיפול פנים מחר ב-12:30.\nאשלח לך תזכורת בבוקר.', time: '02:15' }
+    ];
+  }
+  // התסריט: כל אירוע קורה at מילישניות מתחילת ההרצה
+  events() {
+    return [
+      { at: 500, show: 'q1' },
+      { at: 1200, typing: 'a1' },
+      { at: 2500, show: 'a1' },
+      { at: 4100, pick: '12:30' },
+      { at: 4600, show: 'q2' },
+      { at: 5200, typing: 'a2' },
+      { at: 6500, show: 'a2' }
+    ];
+  }
+  motionOn() {
+    let reduce = false;
+    try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+    return this.props.motion !== false && !reduce;
+  }
+  componentDidMount() {
+    if (!this.motionOn()) { this.setState({ n: this.events().length, started: true }); return; }
+    if (typeof IntersectionObserver === 'undefined' || !this.root) { this.run(); return; }
+    this.io = new IntersectionObserver((en) => {
+      if (en[0].isIntersecting && !this.state.started) { this.io.disconnect(); this.run(); }
+    }, { threshold: 0.35 });
+    this.io.observe(this.root);
+  }
+  componentDidUpdate(prev) {
+    // כיבוי אנימציות באמצע ההרצה: קופצים למצב הסופי
+    if (prev.motion !== this.props.motion && !this.motionOn()) {
+      clearTimeout(this.t);
+      if (this.io) this.io.disconnect();
+      this.setState({ n: this.events().length, started: true });
+    }
+  }
+  componentWillUnmount() {
+    clearTimeout(this.t);
+    if (this.io) this.io.disconnect();
+  }
+  run() {
+    clearTimeout(this.t);
+    this.seen = {};
+    this.setState({ n: 0, started: true });
+    const ev = this.events();
+    const next = (i) => {
+      if (i >= ev.length) return;
+      const wait = ev[i].at - (i > 0 ? ev[i - 1].at : 0);
+      this.t = setTimeout(() => { this.setState({ n: i + 1 }); next(i + 1); }, wait);
+    };
+    next(0);
+  }
+  enter(id, el) {
+    if (!el || this.seen[id]) return;
+    this.seen[id] = true;
+    if (!el.animate || !this.motionOn()) return;
+    el.animate([{ opacity: 0, transform: 'translateY(10px) scale(.96)' }, { opacity: 1, transform: 'none' }], { duration: 320, easing: 'cubic-bezier(.22,1,.36,1)' });
+  }
+  frameStage() {
+    if (this.props.embedded) return { display: 'contents', minH: '0px', pad: '0px', bg: 'transparent', justify: 'stretch' };
+    return { display: 'grid', minH: '100vh', pad: '24px', bg: '#13202E', justify: 'stretch' };
+  }
+  renderVals() { return Object.assign(this.baseVals(), { st: this.frameStage() }); }
+  baseVals() {
+    const shown = {};
+    let typingFor = null;
+    let picked = null;
+    for (const e of this.events().slice(0, this.state.n)) {
+      if (e.typing) typingFor = e.typing;
+      if (e.show) { shown[e.show] = true; if (typingFor === e.show) typingFor = null; }
+      if (e.pick) picked = e.pick;
+    }
+    return {
+      done: this.state.started && this.state.n >= this.events().length && this.motionOn(),
+      replay: () => this.run(),
+      setRoot: this.setRoot,
+      msgs: this.messages().map((m) => ({
+        side: m.side,
+        mine: m.side === 'me',
+        text: m.text,
+        time: m.time,
+        hidden: !shown[m.id],
+        vis: shown[m.id] ? 'visible' : 'hidden',
+        typing: typingFor === m.id,
+        hasChoices: !!m.choices,
+        choices: (m.choices || []).map((c) => ({ label: c, cls: c === picked ? 'is-picked' : '' })),
+        ref: (el) => { if (shown[m.id]) this.enter(m.id, el); }
+      }))
+    };
+  }
+}
+</script>
+</body>
+</html>

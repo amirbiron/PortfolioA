@@ -2,17 +2,17 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>אמיר בירון — פורטפוליו</title>
 <script src="./_runtime/react.js"></script>
 <script src="./_runtime/react-dom.js"></script>
 <script src="./_runtime/support.js"></script>
 <link rel="stylesheet" href="./assets/1b3576f427aaeced93d36076edcf6bea.css">
-<script src="./assets/e8e8e00f00fa55f92d94979ce79290c2.js"></script>
 </head>
 <body>
 <x-dc>
 <helmet>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@200;400;700&amp;family=IBM+Plex+Mono:wght@400&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@200;400;700&amp;family=IBM+Plex+Mono:wght@400&amp;family=Secular+One&amp;family=Frank+Ruhl+Libre:wght@700;900&amp;display=swap">
 <style>
 body{margin:0;background:#13202E}
 a{color:#2EC4AE}a:hover{color:#5FD8C6}
@@ -31,29 +31,30 @@ html{scroll-behavior:smooth}
 </nav>
 <dc-import embedded="{{ true }}" name="EyeSwitch" checked="{{motion}}" on-change="{{setMotion}}" hint-size="150px,44px"></dc-import>
 </header>
-<section id="top" style="max-width: 1200px; margin: 0 auto; padding: 0 24px 96px; display: flex; flex-direction: column; align-items: center; text-align: center">
-<div style="width: min(420px, 80vw); aspect-ratio: 1 / 1; margin-bottom: -48px">
-<dc-import embedded="{{ true }}" name="AuroraBlob" motion="{{motion}}" hint-size="100%,100%"></dc-import>
-</div>
-<h1 style="margin: 0; font-weight: 200; font-size: clamp(56px, 11vw, 132px); line-height: 1.05; position: relative">אמיר בירון</h1>
-<p style="margin: 20px 0 0; font-weight: 700; font-size: clamp(18px, 2.2vw, 23px); line-height: 1.5">מפתח אוטומציות, בוטים ופתרונות חכמים</p>
-<p style="margin: 10px 0 0; color: #A3B3C2; font-size: 16px; line-height: 1.7; max-width: 560px">מתמחה ב-<span class="fx-mono" dir="ltr">Python</span>, <span class="fx-mono" dir="ltr">Telegram Bot API</span>, <span class="fx-mono" dir="ltr">WhatsApp API</span> ואינטגרציות <span class="fx-mono" dir="ltr">AI</span>.</p>
-<div style="width: 100%; max-width: 760px; margin-top: 40px">
-<dc-import embedded="{{ true }}" name="Typewriter" motion="{{motion}}" hint-size="100%,72px"></dc-import>
-</div>
-<div style="display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 36px">
+<section id="top">
+<div style="max-width: 1200px; margin: 0 auto; padding: 48px 24px 104px; display: flex; flex-wrap: wrap; align-items: center; gap: 56px 72px">
+<div style="flex: 1 1 440px; min-width: 0">
+<h1 class="fx-display" style="margin: 0; font-size: clamp(56px, 8.4vw, 112px); line-height: 1">אמיר בירון</h1>
+<p style="margin: 22px 0 0; font-weight: 700; font-size: clamp(20px, 2.4vw, 26px); line-height: 1.45">מפתח אוטומציות, בוטים ופתרונות חכמים</p>
+<p style="margin: 12px 0 0; color: #A3B3C2; font-size: 16px; line-height: 1.7; max-width: 520px">מתמחה ב-<span class="fx-mono" dir="ltr">Python</span>, <span class="fx-mono" dir="ltr">Telegram Bot API</span>, <span class="fx-mono" dir="ltr">WhatsApp API</span> ואינטגרציות&nbsp;<span class="fx-mono" dir="ltr">AI</span>.</p>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 36px">
 <dc-import embedded="{{ true }}" name="CtaButton" motion="{{motion}}" label="שלחו לי אפיון" href="#contact" hint-size="200px,56px"></dc-import>
 <a class="btn-ghost" href="#projects" style="display: inline-flex; align-items: center; min-height: 56px; padding: 0 26px; font-size: 17px">לפרויקטים</a>
 </div>
+</div>
+<div style="flex: 1 1 340px; min-width: 0; max-width: 440px; margin-inline: auto">
+<dc-import embedded="{{ true }}" name="ChatDemo" motion="{{motion}}" hint-size="100%,520px"></dc-import>
+</div>
+</div>
 </section>
-<section id="projects" style="border-top: 1px solid #22364A">
+<section id="projects" style="background: #0F1A26">
 <div style="max-width: 1200px; margin: 0 auto; padding: 80px 24px">
 <dc-import embedded="{{ true }}" name="ScrambleHeading" text="פרויקטים" motion="{{motion}}" hint-size="100%,64px"></dc-import>
 <p style="margin: 8px 0 36px; color: #A3B3C2; max-width: 620px">מערכות שבניתי ללקוחות ולעצמי. לחיצה על כרטיס פותחת את הפרטים.</p>
 <dc-import embedded="{{ true }}" name="Projects" motion="{{motion}}" hint-size="100%,1300px"></dc-import>
 </div>
 </section>
-<section id="services" style="border-top: 1px solid #22364A">
+<section id="services">
 <div style="max-width: 1200px; margin: 0 auto; padding: 80px 24px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
 <div style="flex: 1 1 340px; min-width: 0">
 <dc-import embedded="{{ true }}" name="ScrambleHeading" text="מה אני בונה" motion="{{motion}}" hint-size="100%,64px"></dc-import>
@@ -65,7 +66,7 @@ html{scroll-behavior:smooth}
 </div>
 </div>
 </section>
-<section id="process" style="border-top: 1px solid #22364A">
+<section id="process" style="background: #0F1A26">
 <div style="max-width: 1200px; margin: 0 auto; padding: 80px 24px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
 <div style="flex: 1 1 320px; min-width: 0">
 <dc-import embedded="{{ true }}" name="ScrambleHeading" text="תהליך עבודה" motion="{{motion}}" hint-size="100%,64px"></dc-import>
@@ -76,7 +77,7 @@ html{scroll-behavior:smooth}
 </div>
 </div>
 </section>
-<section id="contact" style="border-top: 1px solid #22364A">
+<section id="contact">
 <div style="max-width: 1200px; margin: 0 auto; padding: 80px 24px; display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start">
 <div style="flex: 1 1 300px; min-width: 0">
 <dc-import embedded="{{ true }}" name="ScrambleHeading" text="יצירת קשר" motion="{{motion}}" hint-size="100%,64px"></dc-import>
