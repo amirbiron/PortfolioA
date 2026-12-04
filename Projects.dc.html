@@ -24,17 +24,17 @@
 </sc-for>
 </div>
 </div>
-<div ref="{{setGrid}}" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 20px">
+<div ref="{{setGrid}}" class="pj-grid">
 <sc-for list="{{cards}}" as="p" hint-placeholder-count="6">
 <div style="perspective: 900px; opacity: {{p.op}}; transition: opacity .2s ease .08s">
-<button type="button" class="tilt" ref="{{p.ref}}" onClick="{{p.open}}" onPointerMove="{{p.move}}" onPointerLeave="{{p.leave}}" aria-haspopup="dialog" style="position: relative; display: flex; flex-direction: column; gap: 12px; width: 100%; height: 100%; min-height: 236px; padding: 0 24px 24px; text-align: start; background: #1A2B3C; border: 1px solid #22364A; border-radius: 18px; transform-style: preserve-3d">
+<button type="button" class="tilt" ref="{{p.ref}}" onClick="{{p.open}}" onPointerMove="{{p.move}}" onPointerLeave="{{p.leave}}" aria-haspopup="dialog" style="position: relative; display: flex; flex-direction: column; gap: 14px; width: 100%; height: 100%; min-height: 236px; padding: 0 28px 28px; text-align: start; background: #1A2B3C; border: 1px solid #22364A; border-radius: 18px; transform-style: preserve-3d">
 <span class="tilt-glare" aria-hidden="true" style="position: absolute; inset: 0; border-radius: 18px; pointer-events: none"></span>
-<span aria-hidden="true" style="display: block; margin: 0 -24px 6px; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 17px 17px 0 0; border-bottom: 1px solid #22364A; background: #0F1A26; transform: translateZ(8px)"><img src="{{p.img}}" alt="" loading="lazy" decoding="async" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center"></span>
+<span aria-hidden="true" style="display: block; margin: 0 -28px 8px; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 17px 17px 0 0; border-bottom: 1px solid #22364A; background: #0F1A26; transform: translateZ(8px)"><img src="{{p.img}}" alt="" loading="lazy" decoding="async" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center"></span>
 <span style="display: flex; align-items: center; justify-content: space-between; gap: 10px; transform: translateZ(34px)">
-<span style="font-size: 22px; font-weight: 700; line-height: 1.3">{{p.title}}</span>
+<span style="font-size: 24px; font-weight: 700; line-height: 1.3">{{p.title}}</span>
 <sc-if value="{{p.client}}" hint-placeholder-val="{{ false }}"><span style="flex: none; font-size: 12px; color: #A3B3C2; border: 1px solid #2C4258; border-radius: 999px; padding: 2px 10px">פרויקט ללקוח</span></sc-if>
 </span>
-<span style="display: block; color: #A3B3C2; font-size: 15px; line-height: 1.7; transform: translateZ(22px)">{{p.desc}}</span>
+<span style="display: block; color: #A3B3C2; font-size: 16px; line-height: 1.75; transform: translateZ(22px)">{{p.desc}}</span>
 <span dir="ltr" style="margin-top: auto; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; transform: translateZ(16px)">
 <sc-for list="{{p.chips}}" as="c" hint-placeholder-count="3"><span class="fx-mono" style="font-size: 12px; line-height: 1.6; color: #C9D6E0; background: #13202E; border-radius: 6px; padding: 2px 8px">{{c}}</span></sc-for>
 </span>
@@ -42,6 +42,12 @@
 </div>
 </sc-for>
 </div>
+<sc-if value="{{hasMore}}" hint-placeholder-val="{{ true }}">
+<div class="pj-more-row">
+<button type="button" class="btn-ghost pj-more" onClick="{{loadMore}}">טען עוד</button>
+<span class="pj-count">מוצגים {{shownCount}} מתוך {{totalCount}}</span>
+</div>
+</sc-if>
 <sc-if value="{{isOpen}}" hint-placeholder-val="{{ false }}">
 <div ref="{{setBackdrop}}" aria-hidden="true" class="pj-backdrop"></div>
 <div class="pj-layer" onClick="{{layerClick}}">
@@ -77,7 +83,9 @@
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"motion":{"editor":"boolean","default":true},"$preview":{"width":1280,"height":1500}}'>
 class Component extends DCLogic {
-  state = { tab: 'all', open: null };
+  // כמה כרטיסים מוצגים בהתחלה, וכמה כל לחיצה על "טען עוד" מוסיפה
+  pageSize = 2;
+  state = { tab: 'all', open: null, shown: 2 };
   root = null;
   bar = null;
   pill = null;
@@ -242,13 +250,30 @@ class Component extends DCLogic {
   selectTab(key) {
     if (key === this.state.tab) return;
     this.placePill(key, true);
-    this.setState({ tab: key });
+    this.setState({ tab: key, shown: this.pageSize });
     if (this.grid && this.grid.animate && this.motionOn()) {
       this.grid.animate([
         { opacity: 0, transform: 'translateY(10px)', filter: 'blur(5px)' },
         { opacity: 1, transform: 'none', filter: 'blur(0px)' }
       ], { duration: 340, easing: 'cubic-bezier(.22,1,.36,1)' });
     }
+  }
+  filtered() {
+    const tab = this.state.tab;
+    return this.data().filter((p) => tab === 'all' || p.cat === tab);
+  }
+  loadMore() {
+    const list = this.filtered();
+    const from = this.state.shown;
+    if (from >= list.length) return;
+    this.setState({ shown: from + this.pageSize }, () => {
+      const added = list.slice(from, from + this.pageSize).map((p) => this.cardEls[p.slug]).filter(Boolean);
+      if (added[0]) { try { added[0].focus({ preventScroll: true }); } catch (e) { added[0].focus(); } }
+      if (!this.motionOn()) return;
+      added.forEach((el, i) => {
+        if (el.animate) el.animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 380, delay: i * 80, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards' });
+      });
+    });
   }
   tilt(e) {
     if (e.pointerType !== 'mouse' || !this.motionOn() || this.state.open) return;
@@ -361,11 +386,16 @@ class Component extends DCLogic {
     const tab = this.state.tab;
     const all = this.data();
     const open = this.state.open;
-    const cards = all.filter((p) => tab === 'all' || p.cat === tab).map((p) => Object.assign({}, p, { op: open === p.slug ? 0 : 1 }));
+    const list = this.filtered();
+    const cards = list.slice(0, this.state.shown).map((p) => Object.assign({}, p, { op: open === p.slug ? 0 : 1 }));
     const cur = all.find((p) => p.slug === open) || all[0];
     return {
       tabs: this.tabDefs().map((t) => ({ label: t.label, ref: t.ref, pick: t.pick, selected: t.key === tab })),
       cards: cards,
+      hasMore: list.length > cards.length,
+      shownCount: cards.length,
+      totalCount: list.length,
+      loadMore: () => this.loadMore(),
       isOpen: !!open,
       cur: cur,
       close: () => this.closeProject(),
