@@ -15,10 +15,10 @@
 <style>body{margin:0}</style>
 </helmet>
 <div style="display: {{st.display}}; min-height: {{st.minH}}; padding: {{st.pad}}; background: {{st.bg}}; box-sizing: border-box; align-content: center; justify-items: {{st.justify}}">
-<div dir="rtl" class="fx" ref="{{setRoot}}" style="position: relative; width: 100%; font-family: 'IBM Plex Sans Hebrew', system-ui, sans-serif; color: #E9EEF2; font-size: 16px; line-height: 1.7">
+<div dir="rtl" class="fx" ref="{{setRoot}}" style="position: relative; width: 100%; font-family: 'IBM Plex Sans Hebrew', system-ui, sans-serif; color: var(--text); font-size: 16px; line-height: 1.7">
 <div style="margin-bottom: 28px">
-<div role="tablist" aria-label="סינון פרויקטים" ref="{{setBar}}" style="position: relative; display: inline-flex; flex-wrap: wrap; max-width: 100%; gap: 2px; padding: 4px; border: 1px solid #22364A; border-radius: 26px">
-<span ref="{{setPill}}" aria-hidden="true" style="position: absolute; top: 4px; left: 0px; width: 0px; height: 0px; border-radius: 999px; background: #2EC4AE"></span>
+<div role="tablist" aria-label="סינון פרויקטים" ref="{{setBar}}" style="position: relative; display: inline-flex; flex-wrap: wrap; max-width: 100%; gap: 2px; padding: 4px; border: 1px solid var(--line); border-radius: 26px">
+<span ref="{{setPill}}" aria-hidden="true" style="position: absolute; top: 4px; left: 0px; width: 0px; height: 0px; border-radius: 999px; background: var(--primary)"></span>
 <sc-for list="{{tabs}}" as="t" hint-placeholder-count="5">
 <button type="button" role="tab" aria-selected="{{t.selected}}" class="lt-tab" ref="{{t.ref}}" onClick="{{t.pick}}" style="position: relative; z-index: 1; min-height: 44px; padding: 8px 18px; border-radius: 999px; font-size: 15px; font-weight: 700">{{t.label}}</button>
 </sc-for>
@@ -27,16 +27,16 @@
 <div ref="{{setGrid}}" class="pj-grid">
 <sc-for list="{{cards}}" as="p" hint-placeholder-count="6">
 <div style="perspective: 900px; opacity: {{p.op}}; transition: opacity .2s ease .08s">
-<button type="button" class="tilt" ref="{{p.ref}}" onClick="{{p.open}}" onPointerMove="{{p.move}}" onPointerLeave="{{p.leave}}" aria-haspopup="dialog" style="position: relative; display: flex; flex-direction: column; gap: 14px; width: 100%; height: 100%; min-height: 236px; padding: 0 28px 28px; text-align: start; background: #1A2B3C; border: 1px solid #22364A; border-radius: 18px; transform-style: preserve-3d">
+<button type="button" class="tilt" ref="{{p.ref}}" onClick="{{p.open}}" onPointerMove="{{p.move}}" onPointerLeave="{{p.leave}}" aria-haspopup="dialog" style="position: relative; display: flex; flex-direction: column; gap: 14px; width: 100%; height: 100%; min-height: 236px; padding: 0 28px 28px; text-align: start; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; transform-style: preserve-3d">
 <span class="tilt-glare" aria-hidden="true" style="position: absolute; inset: 0; border-radius: 18px; pointer-events: none"></span>
-<span aria-hidden="true" style="display: block; margin: 0 -28px 8px; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 17px 17px 0 0; border-bottom: 1px solid #22364A; background: #0F1A26; transform: translateZ(8px)"><img src="{{p.img}}" alt="" loading="lazy" decoding="async" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center"></span>
+<span aria-hidden="true" style="display: block; margin: 0 -28px 8px; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 17px 17px 0 0; border-bottom: 1px solid var(--line); background: var(--bg-alt); transform: translateZ(8px)"><img src="{{p.img}}" alt="" loading="lazy" decoding="async" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center"></span>
 <span style="display: flex; align-items: center; justify-content: space-between; gap: 10px; transform: translateZ(34px)">
 <span style="font-size: 24px; font-weight: 700; line-height: 1.3">{{p.title}}</span>
-<sc-if value="{{p.client}}" hint-placeholder-val="{{ false }}"><span style="flex: none; font-size: 12px; color: #A3B3C2; border: 1px solid #2C4258; border-radius: 999px; padding: 2px 10px">פרויקט ללקוח</span></sc-if>
+<sc-if value="{{p.client}}" hint-placeholder-val="{{ false }}"><span style="flex: none; font-size: 12px; color: var(--muted); border: 1px solid var(--line-strong); border-radius: 999px; padding: 2px 10px">פרויקט ללקוח</span></sc-if>
 </span>
-<span style="display: block; color: #A3B3C2; font-size: 16px; line-height: 1.75; transform: translateZ(22px)">{{p.desc}}</span>
+<span style="display: block; color: var(--muted); font-size: 16px; line-height: 1.75; transform: translateZ(22px)">{{p.desc}}</span>
 <span dir="ltr" style="margin-top: auto; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; transform: translateZ(16px)">
-<sc-for list="{{p.chips}}" as="c" hint-placeholder-count="3"><span class="fx-mono" style="font-size: 12px; line-height: 1.6; color: #C9D6E0; background: #13202E; border-radius: 6px; padding: 2px 8px">{{c}}</span></sc-for>
+<sc-for list="{{p.chips}}" as="c" hint-placeholder-count="3"><span class="fx-mono" style="font-size: 12px; line-height: 1.6; color: var(--chip-ink); background: var(--chip); border-radius: 6px; padding: 2px 8px">{{c}}</span></sc-for>
 </span>
 </button>
 </div>
@@ -55,25 +55,25 @@
 <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 16px">
 <div style="min-width: 0">
 <h3 id="pj-dialog-title" style="margin: 0; font-size: 28px; font-weight: 700; line-height: 1.3">{{cur.title}}</h3>
-<p style="margin: 6px 0 0; color: #2EC4AE; font-size: 16px; line-height: 1.6">{{cur.subtitle}}</p>
+<p style="margin: 6px 0 0; color: var(--primary); font-size: 16px; line-height: 1.6">{{cur.subtitle}}</p>
 </div>
-<button type="button" aria-label="סגירה" onClick="{{close}}" style="flex: none; width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid #2C4258; border-radius: 12px; color: #E9EEF2">
+<button type="button" aria-label="סגירה" onClick="{{close}}" style="flex: none; width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid var(--line-strong); border-radius: 12px; color: var(--text)">
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
 </button>
 </div>
-<img src="{{cur.img}}" alt="" decoding="async" style="display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top center; margin-top: 20px; border-radius: 14px; border: 1px solid #22364A; background: #0F1A26">
+<img src="{{cur.img}}" alt="" decoding="async" style="display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top center; margin-top: 20px; border-radius: 14px; border: 1px solid var(--line); background: var(--bg-alt)">
 <p style="margin: 18px 0 0; line-height: 1.85">{{cur.full}}</p>
-<h4 style="margin: 24px 0 8px; font-size: 15px; font-weight: 700; color: #A3B3C2">מה יש בו</h4>
+<h4 style="margin: 24px 0 8px; font-size: 15px; font-weight: 700; color: var(--muted)">מה יש בו</h4>
 <ul style="margin: 0; padding-inline-start: 20px; display: flex; flex-direction: column; gap: 6px; font-size: 15px; line-height: 1.7">
 <sc-for list="{{cur.features}}" as="f" hint-placeholder-count="4"><li>{{f}}</li></sc-for>
 </ul>
-<h4 style="margin: 24px 0 8px; font-size: 15px; font-weight: 700; color: #A3B3C2">טכנולוגיות</h4>
+<h4 style="margin: 24px 0 8px; font-size: 15px; font-weight: 700; color: var(--muted)">טכנולוגיות</h4>
 <div dir="ltr" style="display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px">
-<sc-for list="{{cur.tech}}" as="t" hint-placeholder-count="5"><span class="fx-mono" style="font-size: 12px; line-height: 1.6; color: #C9D6E0; background: #13202E; border-radius: 6px; padding: 2px 8px">{{t}}</span></sc-for>
+<sc-for list="{{cur.tech}}" as="t" hint-placeholder-count="5"><span class="fx-mono" style="font-size: 12px; line-height: 1.6; color: var(--chip-ink); background: var(--chip); border-radius: 6px; padding: 2px 8px">{{t}}</span></sc-for>
 </div>
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 26px">
 <sc-for list="{{cur.links}}" as="l" hint-placeholder-count="1"><a class="btn-ghost" href="{{l.href}}" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; font-size: 15px">{{l.label}}</a></sc-for>
-<sc-if value="{{cur.closed}}" hint-placeholder-val="{{ false }}"><span style="color: #A3B3C2; font-size: 14px">קוד סגור - פרויקט ללקוח</span></sc-if>
+<sc-if value="{{cur.closed}}" hint-placeholder-val="{{ false }}"><span style="color: var(--muted); font-size: 14px">קוד סגור - פרויקט ללקוח</span></sc-if>
 </div>
 </div>
 </div>
@@ -379,7 +379,7 @@ class Component extends DCLogic {
   }
   frameStage() {
     if (this.props.embedded) return { display: 'contents', minH: '0px', pad: '0px', bg: 'transparent', justify: 'stretch' };
-    return { display: 'grid', minH: '100vh', pad: '40px', bg: '#13202E', justify: 'stretch' };
+    return { display: 'grid', minH: '100vh', pad: '40px', bg: 'var(--bg)', justify: 'stretch' };
   }
   renderVals() { return Object.assign(this.baseVals(), { st: this.frameStage() }); }
   baseVals() {

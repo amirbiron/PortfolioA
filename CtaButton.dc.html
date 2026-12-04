@@ -15,8 +15,8 @@
 <style>body{margin:0}</style>
 </helmet>
 <div style="display: {{st.display}}; min-height: {{st.minH}}; padding: {{st.pad}}; background: {{st.bg}}; box-sizing: border-box; align-content: center; justify-items: {{st.justify}}">
-<div dir="rtl" class="fx" style="display: inline-block; font-family: 'IBM Plex Sans Hebrew', system-ui, sans-serif; color: #E9EEF2">
-<a href="{{href}}" ref="{{setEl}}" class="cta btn-primary {{liftClass}}" onPointerDown="{{down}}" onPointerUp="{{up}}" onPointerLeave="{{cancel}}" onPointerCancel="{{cancel}}" style="position: relative; overflow: hidden; isolation: isolate; display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 30px; font-size: 17px; text-decoration: none; color: #13202E; touch-action: manipulation">
+<div dir="rtl" class="fx" style="display: inline-block; font-family: 'IBM Plex Sans Hebrew', system-ui, sans-serif; color: var(--text)">
+<a href="{{href}}" ref="{{setEl}}" class="cta btn-primary {{liftClass}}" onPointerDown="{{down}}" onPointerUp="{{up}}" onPointerLeave="{{cancel}}" onPointerCancel="{{cancel}}" style="position: relative; overflow: hidden; isolation: isolate; display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 30px; font-size: 17px; text-decoration: none; color: var(--primary-ink); touch-action: manipulation">
 <sc-for list="{{bubbles}}" as="b" hint-placeholder-count="0">
 <span ref="{{b.ref}}" aria-hidden="true" style="position: absolute; z-index: -1; border-radius: 50%; pointer-events: none; background: currentColor; opacity: 0; left: {{b.x}}px; top: {{b.y}}px; width: {{b.s}}px; height: {{b.s}}px"></span>
 </sc-for>
@@ -88,7 +88,7 @@ class Component extends DCLogic {
   }
   frameStage() {
     if (this.props.embedded) return { display: 'contents', minH: '0px', pad: '0px', bg: 'transparent', justify: 'stretch' };
-    return { display: 'grid', minH: '100vh', pad: '24px', bg: '#13202E', justify: 'center' };
+    return { display: 'grid', minH: '100vh', pad: '24px', bg: 'var(--bg)', justify: 'center' };
   }
   renderVals() { return Object.assign(this.baseVals(), { st: this.frameStage() }); }
   baseVals() {

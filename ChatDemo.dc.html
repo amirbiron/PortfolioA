@@ -16,13 +16,13 @@
 <style>body{margin:0}</style>
 </helmet>
 <div style="display: {{st.display}}; min-height: {{st.minH}}; padding: {{st.pad}}; background: {{st.bg}}; box-sizing: border-box; align-content: center; justify-items: {{st.justify}}">
-<div dir="rtl" class="fx" ref="{{setRoot}}" style="width: 100%; max-width: 420px; margin: 0 auto; font-family: 'IBM Plex Sans Hebrew', system-ui, sans-serif; color: #E9EEF2">
+<div dir="rtl" class="fx" ref="{{setRoot}}" style="width: 100%; max-width: 420px; margin: 0 auto; font-family: 'IBM Plex Sans Hebrew', system-ui, sans-serif; color: var(--text)">
 <div class="chat-window" role="group" aria-label="שיחה לדוגמה בין לקוחה לבוט של מכון יופי, בשתיים בלילה">
 <div class="chat-head">
 <span class="chat-avatar" aria-hidden="true">ד</span>
 <span style="flex: 1; min-width: 0">
 <span style="display: block; font-size: 16px; font-weight: 700; line-height: 1.3">מכון היופי של דנה</span>
-<span style="display: flex; align-items: center; gap: 6px; font-size: 13px; line-height: 1.4; color: #A3B3C2"><span class="chat-online" aria-hidden="true"></span>בוט, עונה עכשיו</span>
+<span style="display: flex; align-items: center; gap: 6px; font-size: 13px; line-height: 1.4; color: var(--muted)"><span class="chat-online" aria-hidden="true"></span>בוט, עונה עכשיו</span>
 </span>
 <span class="chat-clock" aria-label="השעה 02:14 בלילה">
 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"></path></svg>
@@ -46,10 +46,10 @@
 </sc-for>
 </div>
 </div>
-<p style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin: 14px 4px 0; font-size: 14px; line-height: 1.6; color: #A3B3C2">
+<p style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin: 14px 4px 0; font-size: 14px; line-height: 1.6; color: var(--muted)">
 <span>שיחה לדוגמה עם בוט הדמו.</span>
 <a class="fx-ext" href="https://t.me/ai_business2U_bot" target="_blank" rel="noopener">לנסות אותו בטלגרם</a>
-<sc-if value="{{done}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{replay}}" style="color: #A3B3C2; text-decoration: underline; text-underline-offset: 3px; min-height: 32px">להריץ שוב</button></sc-if>
+<sc-if value="{{done}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{replay}}" style="color: var(--muted); text-decoration: underline; text-underline-offset: 3px; min-height: 32px">להריץ שוב</button></sc-if>
 </p>
 </div>
 </div>
@@ -126,7 +126,7 @@ class Component extends DCLogic {
   }
   frameStage() {
     if (this.props.embedded) return { display: 'contents', minH: '0px', pad: '0px', bg: 'transparent', justify: 'stretch' };
-    return { display: 'grid', minH: '100vh', pad: '24px', bg: '#13202E', justify: 'stretch' };
+    return { display: 'grid', minH: '100vh', pad: '24px', bg: 'var(--bg)', justify: 'stretch' };
   }
   renderVals() { return Object.assign(this.baseVals(), { st: this.frameStage() }); }
   baseVals() {

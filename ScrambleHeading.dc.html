@@ -15,7 +15,7 @@
 <style>body{margin:0}</style>
 </helmet>
 <div style="display: {{st.display}}; min-height: {{st.minH}}; padding: {{st.pad}}; background: {{st.bg}}; box-sizing: border-box; align-content: center; justify-items: {{st.justify}}">
-<div dir="rtl" class="fx" ref="{{setEl}}" style="width: 100%; font-family: 'IBM Plex Sans Hebrew', system-ui, sans-serif; color: #E9EEF2">
+<div dir="rtl" class="fx" ref="{{setEl}}" style="width: 100%; font-family: 'IBM Plex Sans Hebrew', system-ui, sans-serif; color: var(--text)">
 <h2 class="fx-display" style="margin: 0; font-size: clamp(34px, 4.6vw, 56px); line-height: 1.15"><span class="sr-only">{{text}}</span><span aria-hidden="true" style="white-space: pre-wrap"><sc-if value="{{scrambling}}" hint-placeholder-val="{{ false }}"><sc-for list="{{chars}}" as="c" hint-placeholder-count="6"><span style="opacity: {{c.op}}; color: {{c.color}}">{{c.ch}}</span></sc-for></sc-if><sc-if value="{{plain}}" hint-placeholder-val="{{ true }}">{{text}}</sc-if></span></h2>
 </div>
 </div>
@@ -56,7 +56,7 @@ class Component extends DCLogic {
       const chars = arr.map((ch, i) => {
         if (ch === ' ' || passed >= i * speed + 380) return { ch: ch, op: 1, color: 'inherit' };
         all = false;
-        return { ch: glyphs[Math.floor(Math.random() * glyphs.length)], op: 0.4, color: '#2EC4AE' };
+        return { ch: glyphs[Math.floor(Math.random() * glyphs.length)], op: 0.4, color: 'var(--primary)' };
       });
       if (all || !this.motionOn()) { this.setState({ chars: null }); return; }
       this.setState({ chars: chars });
@@ -66,7 +66,7 @@ class Component extends DCLogic {
   }
   frameStage() {
     if (this.props.embedded) return { display: 'contents', minH: '0px', pad: '0px', bg: 'transparent', justify: 'stretch' };
-    return { display: 'grid', minH: '100vh', pad: '24px 32px', bg: '#13202E', justify: 'stretch' };
+    return { display: 'grid', minH: '100vh', pad: '24px 32px', bg: 'var(--bg)', justify: 'stretch' };
   }
   renderVals() { return Object.assign(this.baseVals(), { st: this.frameStage() }); }
   baseVals() {

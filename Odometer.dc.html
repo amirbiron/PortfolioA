@@ -18,7 +18,7 @@
 <span class="fx fx-mono" ref="{{setEl}}" dir="ltr" style="display: inline-flex; font-size: {{size}}px; line-height: 1.15; color: {{color}}; font-variant-numeric: tabular-nums"><span class="sr-only">{{value}}</span><sc-for list="{{cols}}" as="c" hint-placeholder-count="1"><span aria-hidden="true" style="display: inline-block; height: 1.15em; overflow: hidden"><span class="odo-strip" style="display: flex; flex-direction: column; transform: translateY({{c.y}}em); transition-delay: {{c.delay}}ms"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span></sc-for></span>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"value":{"editor":"int","default":6,"min":0,"max":9999},"digits":{"editor":"int","default":1,"min":1,"max":4},"size":{"editor":"int","default":40,"min":12,"max":160,"unit":"px"},"color":{"editor":"color","default":"#E9EEF2"},"$preview":{"width":240,"height":180}}'>
+<script type="text/x-dc" data-dc-script data-props='{"value":{"editor":"int","default":6,"min":0,"max":9999},"digits":{"editor":"int","default":1,"min":1,"max":4},"size":{"editor":"int","default":40,"min":12,"max":160,"unit":"px"},"color":{"editor":"color","default":"var(--text)"},"$preview":{"width":240,"height":180}}'>
 class Component extends DCLogic {
   state = { seen: false };
   el = null;
@@ -33,7 +33,7 @@ class Component extends DCLogic {
   componentWillUnmount() { if (this.io) this.io.disconnect(); }
   frameStage() {
     if (this.props.embedded) return { display: 'contents', minH: '0px', pad: '0px', bg: 'transparent', justify: 'stretch' };
-    return { display: 'grid', minH: '100vh', pad: '24px', bg: '#13202E', justify: 'center' };
+    return { display: 'grid', minH: '100vh', pad: '24px', bg: 'var(--bg)', justify: 'center' };
   }
   renderVals() { return Object.assign(this.baseVals(), { st: this.frameStage() }); }
   baseVals() {
@@ -48,7 +48,7 @@ class Component extends DCLogic {
       value: value,
       cols: cols,
       size: this.props.size ?? 40,
-      color: this.props.color ?? '#E9EEF2',
+      color: this.props.color ?? 'var(--text)',
       setEl: this.setEl
     };
   }
