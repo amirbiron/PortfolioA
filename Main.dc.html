@@ -14,15 +14,15 @@
 <helmet>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@200;400;700&amp;family=IBM+Plex+Mono:wght@400&amp;family=Secular+One&amp;display=swap">
 <style>
-body{margin:0;background:#13202E}
-a{color:#2EC4AE}a:hover{color:#5FD8C6}
+body{margin:0;background:var(--bg)}
+a{color:var(--primary)}a:hover{color:var(--primary-hover)}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </helmet>
-<div dir="rtl" lang="he" class="fx {{still}}" style="background: #13202E; color: #E9EEF2; font-family: 'IBM Plex Sans Hebrew', system-ui, sans-serif; font-size: 17px; line-height: 1.75; overflow-x: hidden">
+<div dir="rtl" lang="he" class="fx {{still}}" style="background: var(--bg); color: var(--text); font-family: 'IBM Plex Sans Hebrew', system-ui, sans-serif; font-size: 17px; line-height: 1.75; overflow-x: hidden">
 <header style="max-width: 1200px; margin: 0 auto; padding: 22px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 28px">
-<a href="#top" style="color: #E9EEF2; text-decoration: none; font-weight: 700; font-size: 18px">אמיר בירון</a>
+<a href="#top" style="color: var(--text); text-decoration: none; font-weight: 700; font-size: 18px">אמיר בירון</a>
 <nav aria-label="ניווט ראשי" style="display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 15px">
 <a class="fx-navlink" href="#projects">פרויקטים</a>
 <a class="fx-navlink" href="#services">מה אני בונה</a>
@@ -36,7 +36,7 @@ html{scroll-behavior:smooth}
 <div style="flex: 1 1 440px; min-width: 0">
 <h1 class="fx-display" style="margin: 0; font-size: clamp(56px, 8.4vw, 112px); line-height: 1">אמיר בירון</h1>
 <p style="margin: 22px 0 0; font-weight: 700; font-size: clamp(20px, 2.4vw, 26px); line-height: 1.45">מפתח אוטומציות, בוטים ופתרונות חכמים</p>
-<p style="margin: 12px 0 0; color: #A3B3C2; font-size: 16px; line-height: 1.7; max-width: 520px">מתמחה ב-<span class="fx-mono" dir="ltr">Python</span>, <span class="fx-mono" dir="ltr">Telegram Bot API</span>, <span class="fx-mono" dir="ltr">WhatsApp API</span> ואינטגרציות&nbsp;<span class="fx-mono" dir="ltr">AI</span>.</p>
+<p style="margin: 12px 0 0; color: var(--muted); font-size: 16px; line-height: 1.7; max-width: 520px">מתמחה ב-<span class="fx-mono" dir="ltr">Python</span>, <span class="fx-mono" dir="ltr">Telegram Bot API</span>, <span class="fx-mono" dir="ltr">WhatsApp API</span> ואינטגרציות&nbsp;<span class="fx-mono" dir="ltr">AI</span>.</p>
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 36px">
 <dc-import embedded="{{ true }}" name="CtaButton" motion="{{motion}}" label="שלחו לי אפיון" href="#contact" hint-size="200px,56px"></dc-import>
 <a class="btn-ghost" href="#projects" style="display: inline-flex; align-items: center; min-height: 56px; padding: 0 26px; font-size: 17px">לפרויקטים</a>
@@ -47,22 +47,22 @@ html{scroll-behavior:smooth}
 </div>
 </div>
 </section>
-<section id="projects" style="background: #0F1A26">
-<div style="max-width: 1200px; margin: 0 auto; padding: 80px 24px">
+<section id="projects" style="background: var(--bg-alt)">
+<div style="max-width: 1200px; margin: 0 auto; padding: 112px 24px">
 <dc-import embedded="{{ true }}" name="ScrambleHeading" text="פרויקטים" motion="{{motion}}" hint-size="100%,64px"></dc-import>
-<p style="margin: 8px 0 36px; color: #A3B3C2; max-width: 620px">מערכות שבניתי ללקוחות ולעצמי. לחיצה על כרטיס פותחת את הפרטים.</p>
+<p style="margin: 8px 0 36px; color: var(--muted); max-width: 620px">מערכות שבניתי ללקוחות ולעצמי. לחיצה על כרטיס פותחת את הפרטים.</p>
 <dc-import embedded="{{ true }}" name="Projects" motion="{{motion}}" hint-size="100%,1300px"></dc-import>
 </div>
 </section>
 <section id="services">
-<div style="max-width: 1200px; margin: 0 auto; padding: 80px 24px">
+<div style="max-width: 1200px; margin: 0 auto; padding: 112px 24px">
 <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 48px">
 <div style="flex: 1 1 320px; min-width: 0">
 <dc-import embedded="{{ true }}" name="ScrambleHeading" text="מה אני בונה" motion="{{motion}}" hint-size="100%,64px"></dc-import>
 </div>
 <div style="flex: 1 1 440px; min-width: 0; max-width: 600px">
 <p style="margin: 0">מפתח עצמאי, תחת המותג "אוטומציה בקלות". בניתי עד היום עשרות בוטים, ובכל פרויקט אני מתאים את הפתרון לצרכים של העסק. עובדים יחד בצ'אט או בזום, עד שהפתרון מתאים לכם.</p>
-<p style="margin: 12px 0 0; color: #A3B3C2">בחרו שירות, והוא יעבור לטופס יצירת הקשר.</p>
+<p style="margin: 12px 0 0; color: var(--muted)">בחרו שירות, והוא יעבור לטופס יצירת הקשר.</p>
 </div>
 </div>
 <div style="margin-top: 40px">
@@ -70,26 +70,26 @@ html{scroll-behavior:smooth}
 </div>
 </div>
 </section>
-<section id="process" style="background: #0F1A26">
-<div style="max-width: 1200px; margin: 0 auto; padding: 80px 24px">
+<section id="process" style="background: var(--bg-alt)">
+<div style="max-width: 1200px; margin: 0 auto; padding: 112px 24px">
 <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 48px; margin-bottom: 40px">
 <div style="flex: 1 1 320px; min-width: 0">
 <dc-import embedded="{{ true }}" name="ScrambleHeading" text="תהליך עבודה" motion="{{motion}}" hint-size="100%,64px"></dc-import>
 </div>
-<p style="flex: 1 1 440px; min-width: 0; max-width: 600px; margin: 0; color: #A3B3C2">שישה שלבים, מהאפיון ועד הליווי אחרי המסירה. לוחצים על שלב, או על "השלב הבא".</p>
+<p style="flex: 1 1 440px; min-width: 0; max-width: 600px; margin: 0; color: var(--muted)">שישה שלבים, מהאפיון ועד הליווי אחרי המסירה. לוחצים על שלב, או על "השלב הבא".</p>
 </div>
 <dc-import embedded="{{ true }}" name="ProcessTimeline" motion="{{motion}}" hint-size="100%,420px"></dc-import>
 </div>
 </section>
 <section id="contact">
-<div style="max-width: 1200px; margin: 0 auto; padding: 80px 24px; display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start">
+<div style="max-width: 1200px; margin: 0 auto; padding: 112px 24px; display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start">
 <div style="flex: 1 1 300px; min-width: 0">
 <dc-import embedded="{{ true }}" name="ScrambleHeading" text="יצירת קשר" motion="{{motion}}" hint-size="100%,64px"></dc-import>
 <p style="margin: 12px 0 0; max-width: 420px">ספרו לי מה צריך לבנות. אפשר גם ישירות:</p>
 <ul style="list-style: none; padding: 0; margin: 22px 0 0; display: flex; flex-direction: column; gap: 14px">
-<li style="display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline"><span style="color: #A3B3C2; font-size: 15px; min-width: 88px">מייל</span><a class="fx-ext fx-mono" dir="ltr" href="mailto:amirbiron@gmail.com" style="font-size: 15px">amirbiron@gmail.com</a></li>
-<li style="display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline"><span style="color: #A3B3C2; font-size: 15px; min-width: 88px">GitHub</span><a class="fx-ext fx-mono" dir="ltr" href="https://github.com/amirbiron" style="font-size: 15px">github.com/amirbiron</a></li>
-<li style="display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline"><span style="color: #A3B3C2; font-size: 15px; min-width: 88px">ערוץ טלגרם</span><a class="fx-ext fx-mono" dir="ltr" href="https://t.me/AndroidAndAI" style="font-size: 15px">@AndroidAndAI</a></li>
+<li style="display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline"><span style="color: var(--muted); font-size: 15px; min-width: 88px">מייל</span><a class="fx-ext fx-mono" dir="ltr" href="mailto:amirbiron@gmail.com" style="font-size: 15px">amirbiron@gmail.com</a></li>
+<li style="display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline"><span style="color: var(--muted); font-size: 15px; min-width: 88px">GitHub</span><a class="fx-ext fx-mono" dir="ltr" href="https://github.com/amirbiron" style="font-size: 15px">github.com/amirbiron</a></li>
+<li style="display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline"><span style="color: var(--muted); font-size: 15px; min-width: 88px">ערוץ טלגרם</span><a class="fx-ext fx-mono" dir="ltr" href="https://t.me/AndroidAndAI" style="font-size: 15px">@AndroidAndAI</a></li>
 </ul>
 </div>
 <div style="flex: 1 1 460px; min-width: 0">
@@ -97,7 +97,7 @@ html{scroll-behavior:smooth}
 </div>
 </div>
 </section>
-<footer style="border-top: 1px solid #22364A; padding: 28px 24px; text-align: center; color: #A3B3C2; font-size: 14px">אמיר בירון, אוטומציה בקלות</footer>
+<footer style="border-top: 1px solid var(--line); padding: 28px 24px; text-align: center; color: var(--muted); font-size: 14px">אמיר בירון, אוטומציה בקלות</footer>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":4650}}'>
