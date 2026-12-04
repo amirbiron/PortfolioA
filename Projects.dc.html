@@ -16,9 +16,9 @@
 </helmet>
 <div style="display: {{st.display}}; min-height: {{st.minH}}; padding: {{st.pad}}; background: {{st.bg}}; box-sizing: border-box; align-content: center; justify-items: {{st.justify}}">
 <div dir="rtl" class="fx" ref="{{setRoot}}" style="position: relative; width: 100%; font-family: 'IBM Plex Sans Hebrew', system-ui, sans-serif; color: #E9EEF2; font-size: 16px; line-height: 1.7">
-<div class="lt-scroll" style="max-width: 100%; overflow-x: auto; margin-bottom: 28px; padding-bottom: 2px">
-<div role="tablist" aria-label="סינון פרויקטים" ref="{{setBar}}" style="position: relative; display: inline-flex; gap: 2px; padding: 4px; border: 1px solid #22364A; border-radius: 999px">
-<span ref="{{setPill}}" aria-hidden="true" style="position: absolute; top: 4px; bottom: 4px; left: 0px; width: 0px; border-radius: 999px; background: #2EC4AE"></span>
+<div style="margin-bottom: 28px">
+<div role="tablist" aria-label="סינון פרויקטים" ref="{{setBar}}" style="position: relative; display: inline-flex; flex-wrap: wrap; max-width: 100%; gap: 2px; padding: 4px; border: 1px solid #22364A; border-radius: 26px">
+<span ref="{{setPill}}" aria-hidden="true" style="position: absolute; top: 4px; left: 0px; width: 0px; height: 0px; border-radius: 999px; background: #2EC4AE"></span>
 <sc-for list="{{tabs}}" as="t" hint-placeholder-count="5">
 <button type="button" role="tab" aria-selected="{{t.selected}}" class="lt-tab" ref="{{t.ref}}" onClick="{{t.pick}}" style="position: relative; z-index: 1; min-height: 44px; padding: 8px 18px; border-radius: 999px; font-size: 15px; font-weight: 700">{{t.label}}</button>
 </sc-for>
@@ -27,8 +27,9 @@
 <div ref="{{setGrid}}" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 20px">
 <sc-for list="{{cards}}" as="p" hint-placeholder-count="6">
 <div style="perspective: 900px; opacity: {{p.op}}; transition: opacity .2s ease .08s">
-<button type="button" class="tilt" ref="{{p.ref}}" onClick="{{p.open}}" onPointerMove="{{p.move}}" onPointerLeave="{{p.leave}}" aria-haspopup="dialog" style="position: relative; display: flex; flex-direction: column; gap: 12px; width: 100%; height: 100%; min-height: 236px; padding: 24px; text-align: start; background: #1A2B3C; border: 1px solid #22364A; border-radius: 18px; transform-style: preserve-3d">
+<button type="button" class="tilt" ref="{{p.ref}}" onClick="{{p.open}}" onPointerMove="{{p.move}}" onPointerLeave="{{p.leave}}" aria-haspopup="dialog" style="position: relative; display: flex; flex-direction: column; gap: 12px; width: 100%; height: 100%; min-height: 236px; padding: 0 24px 24px; text-align: start; background: #1A2B3C; border: 1px solid #22364A; border-radius: 18px; transform-style: preserve-3d">
 <span class="tilt-glare" aria-hidden="true" style="position: absolute; inset: 0; border-radius: 18px; pointer-events: none"></span>
+<span aria-hidden="true" style="display: block; margin: 0 -24px 6px; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 17px 17px 0 0; border-bottom: 1px solid #22364A; background: #0F1A26; transform: translateZ(8px)"><img src="{{p.img}}" alt="" loading="lazy" decoding="async" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center"></span>
 <span style="display: flex; align-items: center; justify-content: space-between; gap: 10px; transform: translateZ(34px)">
 <span style="font-size: 22px; font-weight: 700; line-height: 1.3">{{p.title}}</span>
 <sc-if value="{{p.client}}" hint-placeholder-val="{{ false }}"><span style="flex: none; font-size: 12px; color: #A3B3C2; border: 1px solid #2C4258; border-radius: 999px; padding: 2px 10px">פרויקט ללקוח</span></sc-if>
@@ -42,8 +43,9 @@
 </sc-for>
 </div>
 <sc-if value="{{isOpen}}" hint-placeholder-val="{{ false }}">
-<div ref="{{setBackdrop}}" onClick="{{close}}" aria-hidden="true" style="position: absolute; inset: -16px; z-index: 40; border-radius: 22px; background: rgba(9,16,24,.78)"></div>
-<div role="dialog" aria-modal="true" aria-labelledby="pj-dialog-title" tabIndex="-1" ref="{{setDialog}}" onKeyDown="{{dialogKey}}" style="position: absolute; z-index: 41; left: 0px; right: 0px; top: {{dlgTop}}px; margin: 0 auto; width: min(760px, 100%); box-sizing: border-box; padding: 28px; background: #1A2B3C; border: 1px solid #2C4258; border-radius: 20px; transform-origin: top left; outline: none">
+<div ref="{{setBackdrop}}" aria-hidden="true" class="pj-backdrop"></div>
+<div class="pj-layer" onClick="{{layerClick}}">
+<div role="dialog" aria-modal="true" aria-labelledby="pj-dialog-title" tabIndex="-1" ref="{{setDialog}}" onKeyDown="{{dialogKey}}" class="pj-dialog">
 <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 16px">
 <div style="min-width: 0">
 <h3 id="pj-dialog-title" style="margin: 0; font-size: 28px; font-weight: 700; line-height: 1.3">{{cur.title}}</h3>
@@ -53,6 +55,7 @@
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
 </button>
 </div>
+<img src="{{cur.img}}" alt="" decoding="async" style="display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top center; margin-top: 20px; border-radius: 14px; border: 1px solid #22364A; background: #0F1A26">
 <p style="margin: 18px 0 0; line-height: 1.85">{{cur.full}}</p>
 <h4 style="margin: 24px 0 8px; font-size: 15px; font-weight: 700; color: #A3B3C2">מה יש בו</h4>
 <ul style="margin: 0; padding-inline-start: 20px; display: flex; flex-direction: column; gap: 6px; font-size: 15px; line-height: 1.7">
@@ -67,13 +70,14 @@
 <sc-if value="{{cur.closed}}" hint-placeholder-val="{{ false }}"><span style="color: #A3B3C2; font-size: 14px">קוד סגור - פרויקט ללקוח</span></sc-if>
 </div>
 </div>
+</div>
 </sc-if>
 </div>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"motion":{"editor":"boolean","default":true},"$preview":{"width":1280,"height":1500}}'>
 class Component extends DCLogic {
-  state = { tab: 'all', open: null, dlgTop: 0 };
+  state = { tab: 'all', open: null };
   root = null;
   bar = null;
   pill = null;
@@ -172,6 +176,7 @@ class Component extends DCLogic {
     this._data = this.rawProjects().map((p) => {
       const item = Object.assign({}, p);
       item.chips = p.tech.slice(0, 4);
+      item.img = './assets/projects/' + p.slug + '.webp';
       item.closed = p.client && p.links.length === 0;
       item.ref = (el) => { if (el) this.cardEls[p.slug] = el; };
       item.open = (e) => this.openProject(p.slug, e);
@@ -199,26 +204,40 @@ class Component extends DCLogic {
       this.ro.observe(this.bar);
     }
   }
-  componentWillUnmount() { if (this.ro) this.ro.disconnect(); }
+  componentWillUnmount() { if (this.ro) this.ro.disconnect(); this.lockScroll(false); }
+  // הכדור שמסמן את הלשונית הנבחרת. הלשוניות יכולות לגלוש לשתי שורות, ולכן המיקום כולל גם את הגובה
   placePill(key, animate) {
     const btn = this.tabEls[key];
     const pill = this.pill;
     if (!btn || !pill) return;
     const l2 = btn.offsetLeft;
+    const t2 = btn.offsetTop;
     const w2 = btn.offsetWidth;
+    const h2 = btn.offsetHeight;
     const l1 = parseFloat(pill.style.left) || 0;
+    const t1 = parseFloat(pill.style.top) || 0;
     const w1 = parseFloat(pill.style.width) || 0;
     if (animate && w1 > 0 && this.motionOn() && pill.animate) {
-      const left = Math.min(l1, l2);
-      const span = (Math.max(l1 + w1, l2 + w2) - left) * 1.06;
-      pill.animate([
-        { left: l1 + 'px', width: w1 + 'px' },
-        { left: (left - span * 0.03) + 'px', width: span + 'px', offset: 0.45 },
-        { left: l2 + 'px', width: w2 + 'px' }
-      ], { duration: 520, easing: 'cubic-bezier(.2,1.25,.3,1)' });
+      if (Math.abs(t1 - t2) < 1) {
+        // באותה שורה: נמתח לאורך המסלול ומתכווץ ליעד
+        const left = Math.min(l1, l2);
+        const span = (Math.max(l1 + w1, l2 + w2) - left) * 1.06;
+        pill.animate([
+          { left: l1 + 'px', width: w1 + 'px' },
+          { left: (left - span * 0.03) + 'px', width: span + 'px', offset: 0.45 },
+          { left: l2 + 'px', width: w2 + 'px' }
+        ], { duration: 520, easing: 'cubic-bezier(.2,1.25,.3,1)' });
+      } else {
+        pill.animate([
+          { left: l1 + 'px', top: t1 + 'px', width: w1 + 'px' },
+          { left: l2 + 'px', top: t2 + 'px', width: w2 + 'px' }
+        ], { duration: 420, easing: 'cubic-bezier(.22,1,.36,1)' });
+      }
     }
     pill.style.left = l2 + 'px';
+    pill.style.top = t2 + 'px';
     pill.style.width = w2 + 'px';
+    pill.style.height = h2 + 'px';
   }
   selectTab(key) {
     if (key === this.state.tab) return;
@@ -248,51 +267,52 @@ class Component extends DCLogic {
     el.classList.remove('tracking');
     el.style.transform = '';
   }
-  cardBox(slug) {
+  // מיקום הכרטיס במסך. החלון קבוע למסך, ולכן גם האנימציה ממנו ואליו מחושבת בקואורדינטות של המסך
+  cardRect(slug) {
     const el = this.cardEls[slug];
-    if (!el || !this.root) return null;
-    const rr = this.root.getBoundingClientRect();
-    const cr = el.getBoundingClientRect();
-    const k = rr.width ? this.root.offsetWidth / rr.width : 1;
-    return { left: (cr.left - rr.left) * k, top: (cr.top - rr.top) * k, width: cr.width * k, height: cr.height * k };
+    return el ? el.getBoundingClientRect() : null;
+  }
+  // נעילת גלילת העמוד מאחורי החלון. הפס הגלילה נעלם, ולכן מוסיפים ריווח ברוחב שלו כדי שהעמוד לא יזוז
+  lockScroll(on) {
+    const html = document.documentElement;
+    if (on) {
+      const gap = window.innerWidth - html.clientWidth;
+      this.savedScroll = { overflow: html.style.overflow, pad: html.style.paddingRight };
+      html.style.overflow = 'hidden';
+      if (gap > 0) html.style.paddingRight = gap + 'px';
+    } else if (this.savedScroll) {
+      html.style.overflow = this.savedScroll.overflow;
+      html.style.paddingRight = this.savedScroll.pad;
+      this.savedScroll = null;
+    }
   }
   openProject(slug) {
     if (this.state.open) return;
     this.untilt(this.cardEls[slug]);
-    const box = this.cardBox(slug);
-    this.fromBox = box;
+    this.fromRect = this.cardRect(slug);
     this.pendingFlip = true;
-    this.setState({ open: slug, dlgTop: box ? Math.max(0, box.top - 24) : 0 });
+    this.lockScroll(true);
+    this.setState({ open: slug });
   }
-  componentDidUpdate(prevProps, prevState) {
-    if (this.state.open && this.pendingFlip && this.dialog && this.root) {
-      const h = this.dialog.offsetHeight;
-      const maxTop = Math.max(0, this.root.offsetHeight - h);
-      const want = Math.min(this.state.dlgTop, maxTop);
-      if (want !== this.state.dlgTop) { this.setState({ dlgTop: want }); return; }
+  componentDidUpdate() {
+    if (this.state.open && this.pendingFlip && this.dialog) {
       this.pendingFlip = false;
       this.flipIn();
     }
   }
   flipIn() {
     const d = this.dialog;
-    const from = this.fromBox;
+    const from = this.fromRect;
     try { d.focus({ preventScroll: true }); } catch (e) { d.focus(); }
     if (this.backdrop && this.backdrop.animate && this.motionOn()) {
       this.backdrop.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, easing: 'ease-out' });
     }
     if (from && d.animate && this.motionOn()) {
-      const dx = from.left - d.offsetLeft;
-      const dy = from.top - d.offsetTop;
-      const sx = from.width / d.offsetWidth;
-      const sy = from.height / d.offsetHeight;
+      const to = d.getBoundingClientRect();
       d.animate([
-        { transform: 'translate(' + dx + 'px, ' + dy + 'px) scale(' + sx + ', ' + sy + ')', opacity: 0.6 },
+        { transform: 'translate(' + (from.left - to.left) + 'px, ' + (from.top - to.top) + 'px) scale(' + (from.width / to.width) + ', ' + (from.height / to.height) + ')', opacity: 0.6 },
         { transform: 'none', opacity: 1 }
       ], { duration: 480, easing: 'cubic-bezier(.22,1,.36,1)' });
-    }
-    if (d.scrollIntoView) {
-      try { d.scrollIntoView({ block: 'nearest', behavior: this.motionOn() ? 'smooth' : 'auto' }); } catch (e) {}
     }
   }
   closeProject() {
@@ -301,27 +321,36 @@ class Component extends DCLogic {
     const d = this.dialog;
     const done = () => {
       this.closing = false;
+      this.lockScroll(false);
       this.setState({ open: null });
       const card = this.cardEls[slug];
       if (card) { try { card.focus({ preventScroll: true }); } catch (e) { card.focus(); } }
     };
-    const to = this.cardBox(slug);
+    const to = this.cardRect(slug);
     if (d && to && d.animate && this.motionOn()) {
       this.closing = true;
-      const dx = to.left - d.offsetLeft;
-      const dy = to.top - d.offsetTop;
-      const sx = to.width / d.offsetWidth;
-      const sy = to.height / d.offsetHeight;
+      const from = d.getBoundingClientRect();
       if (this.backdrop && this.backdrop.animate) {
         this.backdrop.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, easing: 'ease-in', fill: 'forwards' });
       }
       d.animate([
         { transform: 'none', opacity: 1 },
-        { transform: 'translate(' + dx + 'px, ' + dy + 'px) scale(' + sx + ', ' + sy + ')', opacity: 0.5 }
+        { transform: 'translate(' + (to.left - from.left) + 'px, ' + (to.top - from.top) + 'px) scale(' + (to.width / from.width) + ', ' + (to.height / from.height) + ')', opacity: 0.5 }
       ], { duration: 340, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'forwards' }).onfinish = done;
     } else {
       done();
     }
+  }
+  // Tab נשאר בתוך החלון: מהאחרון חוזרים לראשון, ומהראשון אחורה לאחרון
+  trapTab(e) {
+    const d = this.dialog;
+    if (!d) return;
+    const items = [...d.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])')];
+    if (!items.length) { e.preventDefault(); return; }
+    const first = items[0];
+    const last = items[items.length - 1];
+    if (e.shiftKey && (document.activeElement === first || document.activeElement === d)) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
   }
   frameStage() {
     if (this.props.embedded) return { display: 'contents', minH: '0px', pad: '0px', bg: 'transparent', justify: 'stretch' };
@@ -339,9 +368,13 @@ class Component extends DCLogic {
       cards: cards,
       isOpen: !!open,
       cur: cur,
-      dlgTop: this.state.dlgTop,
       close: () => this.closeProject(),
-      dialogKey: (e) => { if (e.key === 'Escape') { e.stopPropagation(); this.closeProject(); } },
+      // לחיצה על השטח שמסביב לחלון סוגרת אותו. לחיצה בתוך החלון לא
+      layerClick: (e) => { if (e.target === e.currentTarget) this.closeProject(); },
+      dialogKey: (e) => {
+        if (e.key === 'Escape') { e.stopPropagation(); this.closeProject(); }
+        else if (e.key === 'Tab') this.trapTab(e);
+      },
       setRoot: this.setRoot,
       setBar: this.setBar,
       setPill: this.setPill,

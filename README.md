@@ -14,25 +14,21 @@ Anything left out is listed below.
 
 ## Contents
 
-- `AquariumForm.dc.html`
-- `AuroraBlob.dc.html`
-- `CtaButton.dc.html`
-- `EyeSwitch.dc.html`
-- `FanDrawer.dc.html`
-- `Main.dc.html`
-- `Odometer.dc.html`
-- `Projects.dc.html`
-- `ScrambleHeading.dc.html`
-- `SwipeStack.dc.html`
-- `Typewriter.dc.html`
+- `Main.dc.html` — העמוד הראשי, שמרכיב את כל השאר
+- `ChatDemo.dc.html` — שיחת בוט לדוגמה בראש הדף
+- `Projects.dc.html` — כרטיסי הפרויקטים, הסינון והחלון של פרויקט
+- `ServiceCards.dc.html` — כרטיסי השירות ב"מה אני בונה"
+- `ProcessTimeline.dc.html` — ציר תהליך העבודה
+- `ContactChat.dc.html` — טופס יצירת הקשר בסגנון צ'אט. שולח ל-`https://amirbiron.com/api/contact`, שמעביר את הפנייה לטלגרם
+- `ScrambleHeading.dc.html`, `CtaButton.dc.html`, `EyeSwitch.dc.html`, `Odometer.dc.html` — רכיבים קטנים שהעמוד משתמש בהם
 - `canvas.json` — the canvas: its pages, where each artboard sits, its notes and shapes
-- `assets/` — files uploaded to the design (images, fonts, media)
+- `assets/` — files uploaded to the design (images, fonts, media). `assets/projects/` holds a screenshot per project
 - `_runtime/` — what runs the pages in a browser; not part of the design
 
 ## Uploaded files
 
 Images, fonts and media uploaded to the design are written once each under
-`assets/` — 2 in this export — and the exported files refer to them there. A
+`assets/`, and the exported files refer to them there. A
 reference a script puts together while the page runs (for example
 `"/_blob/" + id`) is not rewritten and does not load from this folder.
 

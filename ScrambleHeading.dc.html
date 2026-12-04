@@ -16,7 +16,7 @@
 </helmet>
 <div style="display: {{st.display}}; min-height: {{st.minH}}; padding: {{st.pad}}; background: {{st.bg}}; box-sizing: border-box; align-content: center; justify-items: {{st.justify}}">
 <div dir="rtl" class="fx" ref="{{setEl}}" style="width: 100%; font-family: 'IBM Plex Sans Hebrew', system-ui, sans-serif; color: #E9EEF2">
-<h2 style="margin: 0; font-weight: 700; font-size: clamp(32px, 4.4vw, 52px); line-height: 1.2"><span class="sr-only">{{text}}</span><span aria-hidden="true" style="white-space: pre-wrap"><sc-if value="{{scrambling}}" hint-placeholder-val="{{ false }}"><sc-for list="{{chars}}" as="c" hint-placeholder-count="6"><span style="opacity: {{c.op}}; color: {{c.color}}">{{c.ch}}</span></sc-for></sc-if><sc-if value="{{plain}}" hint-placeholder-val="{{ true }}">{{text}}</sc-if></span></h2>
+<h2 class="fx-display" style="margin: 0; font-size: clamp(34px, 4.6vw, 56px); line-height: 1.15"><span class="sr-only">{{text}}</span><span aria-hidden="true" style="white-space: pre-wrap"><sc-if value="{{scrambling}}" hint-placeholder-val="{{ false }}"><sc-for list="{{chars}}" as="c" hint-placeholder-count="6"><span style="opacity: {{c.op}}; color: {{c.color}}">{{c.ch}}</span></sc-for></sc-if><sc-if value="{{plain}}" hint-placeholder-val="{{ true }}">{{text}}</sc-if></span></h2>
 </div>
 </div>
 </x-dc>
