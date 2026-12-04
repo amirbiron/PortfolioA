@@ -1,5 +1,14 @@
 # פורטפוליו אמיר בירון — אנימציות — entire project
 
+## פרסום האתר
+
+האתר מתפרסם אוטומטית ב-GitHub Pages בכל דחיפה ל-`main`, דרך הקובץ `.github/workflows/pages.yml`. אפשר להריץ אותו גם ידנית מלשונית Actions.
+
+- **העמוד הראשי** הוא `Main.dc.html`, והוא טוען לבד את כל שאר קבצי ה-`.dc.html` מאותה תיקייה. אין צורך לחבר ביניהם ידנית.
+- **`index.html` לא נשמר בריפו.** הפרסום יוצר אותו מ-`Main.dc.html` בכל ריצה, כדי שלא יהיה עותק שני שמתיישן. אם יתווסף לריפו `index.html`, הפרסום ייעצר עם הודעה.
+- **למה לא "Deploy from a branch":** בשיטה הזו GitHub מעביר את הקבצים דרך Jekyll, שמשמיט כל תיקייה שמתחילה בקו תחתון, ובפרט את `_runtime`. בלעדיה העמוד עולה בלי אף רכיב.
+- **הפעלה חד-פעמית:** Settings ← Pages ← Source ← **GitHub Actions**.
+
 This project’s pages, files, and uploads as this browser tab had them at export.
 Anything left out is listed below.
 

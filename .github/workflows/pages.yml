@@ -1,0 +1,72 @@
+# פרסום האתר ל-GitHub Pages בכל דחיפה ל-main.
+#
+# למה קובץ פרסום ולא "Deploy from a branch":
+# 1. פרסום מענף מעביר את הקבצים דרך Jekyll, שמשמיט כל תיקייה שמתחילה בקו תחתון,
+#    ובפרט את _runtime (React והמנוע שמריץ את הרכיבים). בלעדיה העמוד עולה בלי אף רכיב.
+#    מקור: https://docs.github.com/en/pages/setting-up-a-github-pages-site-with-jekyll/about-github-pages-and-jekyll
+# 2. העמוד הראשי נקרא Main.dc.html, ושרת מחפש index.html. במקום לשמור בריפו עותק שני
+#    שעלול להתיישן, index.html נוצר כאן מ-Main.dc.html בכל פרסום, ולא נשמר בריפו.
+#    מקור: https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site
+#
+# המבנה מבוסס על התבנית הרשמית של GitHub לאתר סטטי:
+# https://github.com/actions/starter-workflows/blob/main/pages/static.yml
+# עם הגרסאות העדכניות של כל רכיב.
+#
+# הפעלה חד-פעמית: Settings ← Pages ← Source ← GitHub Actions
+
+name: פרסום האתר
+
+on:
+  push:
+    branches: [main]
+  # מאפשר להריץ ידנית מלשונית Actions
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# פרסום אחד בכל רגע. פרסום שכבר רץ לא נעצר באמצע.
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: משיכת הקבצים
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: יצירת index.html מהעמוד הראשי
+        run: |
+          if [ ! -f Main.dc.html ]; then
+            echo "::error::Main.dc.html לא נמצא, ואין ממה ליצור את index.html"
+            exit 1
+          fi
+          if [ -e index.html ]; then
+            echo "::error::בריפו כבר יש index.html. כדי שלא יהיו שני מקורות לעמוד הראשי, הפרסום יוצר אותו בעצמו מ-Main.dc.html. צריך למחוק את index.html מהריפו."
+            exit 1
+          fi
+          cp Main.dc.html index.html
+
+      - name: הגדרת Pages
+        uses: actions/configure-pages@v6
+
+      # כברירת מחדל מושמטים .git, .github וכל קובץ שמתחיל בנקודה.
+      # _runtime ו-assets נכנסים.
+      # מקור: https://github.com/actions/upload-pages-artifact/blob/v5.0.0/action.yml
+      - name: אריזת האתר
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: '.'
+
+      - name: פרסום
+        id: deployment
+        uses: actions/deploy-pages@v5
