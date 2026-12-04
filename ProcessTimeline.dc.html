@@ -31,12 +31,49 @@
 <div class="pt-panels">
 <sc-for list="{{steps}}" as="s" hint-placeholder-count="1">
 <div role="tabpanel" id="{{s.panelId}}" aria-labelledby="{{s.tabId}}" class="pt-panel" style="visibility: {{s.vis}}">
+<div class="pt-copy">
 <div style="display: flex; align-items: baseline; gap: 14px">
 <span class="fx-display" style="font-size: 44px; line-height: 1; color: #2EC4AE">{{s.num}}</span>
 <h3 style="margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3">{{s.title}}</h3>
 </div>
 <p style="margin: 14px 0 0; font-size: 17px; line-height: 1.8; max-width: 640px">{{s.text}}</p>
 <sc-if value="{{s.hasNote}}" hint-placeholder-val="{{ false }}"><p style="margin: 12px 0 0; padding-inline-start: 14px; border-inline-start: 2px solid #2C4258; color: #A3B3C2; font-size: 15px; line-height: 1.7; max-width: 640px">{{s.note}}</p></sc-if>
+<div class="pt-facts">
+<div class="pt-fact"><span class="pt-fact-label">מה תקבל</span><span>{{s.gets}}</span></div>
+<sc-if value="{{s.hasNeeds}}" hint-placeholder-val="{{ false }}"><div class="pt-fact is-needs"><span class="pt-fact-label">מה צריך ממך</span><span>{{s.needs}}</span></div></sc-if>
+</div>
+</div>
+<div class="pt-ill" aria-hidden="true"><sc-if value="{{s.k0}}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 200 150" width="100%" height="100%" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="104" y="18" width="78" height="104" rx="10" fill="rgba(46,196,174,.14)" stroke="#2EC4AE" stroke-width="2"/>
+<path d="M118 40h50M118 54h50M118 68h38M118 82h46" stroke="#A3B3C2" stroke-width="3"/><circle cx="164" cy="104" r="9" fill="#F5B453"/><path d="M160 104l3 3 5-6" stroke="#13202E" stroke-width="2.4"/>
+<rect x="16" y="34" width="78" height="34" rx="15" fill="#22364A"/><path d="M30 47h48M30 56h30" stroke="#A3B3C2" stroke-width="3"/>
+<rect x="36" y="80" width="62" height="30" rx="14" fill="rgba(46,196,174,.14)" stroke="#2EC4AE" stroke-width="2"/>
+<circle cx="54" cy="95" r="3" fill="#2EC4AE"/><circle cx="67" cy="95" r="3" fill="#2EC4AE"/><circle cx="80" cy="95" r="3" fill="#2EC4AE"/></svg></sc-if><sc-if value="{{s.k1}}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 200 150" width="100%" height="100%" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="40" y="16" width="144" height="118" rx="12" fill="rgba(46,196,174,.14)" stroke="#2C4258" stroke-width="2"/>
+<circle cx="164" cy="44" r="9" fill="#2EC4AE"/><path d="M160 44l3 3 5-6" stroke="#13202E" stroke-width="2.4"/><path d="M146 44H66" stroke="#A3B3C2" stroke-width="3"/>
+<circle cx="164" cy="75" r="9" fill="#2EC4AE"/><path d="M160 75l3 3 5-6" stroke="#13202E" stroke-width="2.4"/><path d="M146 75H82" stroke="#A3B3C2" stroke-width="3"/>
+<circle cx="164" cy="106" r="9" stroke="#F5B453" stroke-width="2"/><path d="M146 106H96" stroke="#2C4258" stroke-width="3" stroke-dasharray="2 7"/>
+<rect x="8" y="88" width="50" height="40" rx="14" fill="#F5B453"/><path d="M27 102a6 6 0 1 1 8 5.6c-1.6.7-2 1.6-2 3" stroke="#13202E" stroke-width="2.6"/><circle cx="33" cy="117" r="1.8" fill="#13202E"/></svg></sc-if><sc-if value="{{s.k2}}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 200 150" width="100%" height="100%" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="140" y="16" width="48" height="30" rx="8" fill="rgba(46,196,174,.14)" stroke="#2EC4AE" stroke-width="2"/>
+<path d="M140 31h-22v30h-6" stroke="#2C4258" stroke-width="2"/><path d="M114 56l-6 5 6 5" stroke="#2C4258" stroke-width="2"/>
+<rect x="60" y="46" width="48" height="30" rx="8" fill="#F5B453"/>
+<path d="M60 61H40v34h-4" stroke="#2C4258" stroke-width="2"/><path d="M38 90l-6 5 6 5" stroke="#2C4258" stroke-width="2"/>
+<rect x="12" y="80" width="20" height="30" rx="6" fill="rgba(46,196,174,.14)" stroke="#2EC4AE" stroke-width="2"/>
+<path d="M84 76v28h40v10" stroke="#2C4258" stroke-width="2" stroke-dasharray="4 5"/>
+<rect x="104" y="114" width="48" height="24" rx="8" fill="rgba(46,196,174,.14)" stroke="#2EC4AE" stroke-width="2" stroke-dasharray="4 4"/>
+<path d="M150 25h28M150 33h20" stroke="#2EC4AE" stroke-width="2.4"/><path d="M70 56h28M70 64h18" stroke="#13202E" stroke-width="2.4"/></svg></sc-if><sc-if value="{{s.k3}}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 200 150" width="100%" height="100%" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="52" y="10" width="104" height="130" rx="10" fill="rgba(46,196,174,.14)" stroke="#2EC4AE" stroke-width="2"/>
+<path d="M52 32V20a10 10 0 0 1 10-10h84a10 10 0 0 1 10 10v12z" fill="#2EC4AE"/>
+<path d="M140 50H96M140 64H104M140 78H90" stroke="#A3B3C2" stroke-width="3"/><path d="M76 50h-10M76 64h-10M76 78h-10" stroke="#A3B3C2" stroke-width="3"/>
+<path d="M66 92h76" stroke="#2C4258" stroke-width="2"/>
+<path d="M140 106H112" stroke="#F5B453" stroke-width="4"/><path d="M84 106H66" stroke="#F5B453" stroke-width="4"/>
+<path d="M70 126c6-10 10 4 15-4s6 6 12 0 6-2 10 0" stroke="#2EC4AE" stroke-width="2.2"/></svg></sc-if><sc-if value="{{s.k4}}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 200 150" width="100%" height="100%" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M22 142c10-14 20-22 34-30" stroke="#2C4258" stroke-width="2.4" stroke-dasharray="3 7"/>
+<path d="M70 120c-6 6-14 10-24 10 0-10 4-18 10-24" fill="#F5B453"/>
+<path d="M138 22c-26 4-46 18-60 40l-12 18 22 22 18-12c22-14 36-34 40-60z" fill="rgba(46,196,174,.14)" stroke="#2EC4AE" stroke-width="2"/>
+<circle cx="116" cy="54" r="10" fill="#13202E" stroke="#2EC4AE" stroke-width="2"/>
+<path d="M78 62l-20 2-10 14 18 2M110 94l-2 20-14 10-2-18" fill="#22364A" stroke="#2EC4AE" stroke-width="2"/>
+<circle cx="40" cy="34" r="2.5" fill="#A3B3C2"/><circle cx="168" cy="96" r="2.5" fill="#A3B3C2"/><circle cx="178" cy="40" r="2" fill="#A3B3C2"/>
+<path d="M158 40l3 6 6 3-6 3-3 6-3-6-6-3 6-3z" fill="#F5B453"/></svg></sc-if><sc-if value="{{s.k5}}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 200 150" width="100%" height="100%" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M110.07 17.88A58 58 0 1 1 80.16 20.5" stroke="#2C4258" stroke-width="2.4" stroke-dasharray="3 7"/>
+<path d="M70.6 17.6L80.16 20.5L74.7 28.8" stroke="#2EC4AE" stroke-width="2.6"/>
+<rect x="66" y="46" width="78" height="32" rx="15" fill="#22364A"/><path d="M80 58h50M80 67h28" stroke="#A3B3C2" stroke-width="3"/>
+<rect x="56" y="86" width="72" height="30" rx="14" fill="rgba(46,196,174,.14)" stroke="#2EC4AE" stroke-width="2"/><path d="M70 101h44" stroke="#2EC4AE" stroke-width="3"/>
+<circle cx="140" cy="104" r="9" fill="#F5B453"/><path d="M136 104l3 3 5-6" stroke="#13202E" stroke-width="2.4"/></svg></sc-if></div>
 </div>
 </sc-for>
 </div>
@@ -70,15 +107,16 @@ class Component extends DCLogic {
   }
   data() {
     if (this._data) return this._data;
+    // [כותרת, טקסט, הערה, מה תקבל, מה צריך ממך]
     const raw = [
-      ['אפיון', "יושבים בצ'אט/זום, אתה שולח לי את האפיון של המערכת שאתה צריך שנבנה", 'לא הכוונה לקובץ אפיון מסודר וגדול בהכרח - הכוונה שתפרט מה בדיוק אתה צריך, באילו תנאים, תדירות, כל הפרטים שיש לך על מה שאתה מתכנן שנבנה.'],
-      ['שאלות', 'אשאל אותך כמה שאלות על האפיון, ובמידת הצורך, אשאל אותך על עוד התאמות לצרכי העסק שלך שלא נכתבו באפיון', ''],
-      ['תכנון', 'אציג לך את התכנון שלי, עם הסבר איך בדיוק המערכת תעבוד, ומה יידרש ממך ← יהיו לך בקשות לשינויים ← נשנה, עד שאתה מאה אחוז עם התכנון.', ''],
-      ['הצעת מחיר', 'סיימנו את שלב התכנון - אציג לך הצעת מחיר, והמחירים אצלי נמוכים ביחס למחירי השוק. אבל - המערכת שתקבל תהיה ברמה גבוהה.', ''],
-      ['מסירה', 'שלב הבא, אמסור לך את המערכת, עם הסבר מפורט על אופן התפעול שלה.', ''],
-      ['ליווי', 'אפשר לבקש שינויים, למשך 2 חודשים לאחר המסירה. ותיקונים גם אחרי זה, אני תמיד זמין.', '']
+      ['אפיון', "יושבים בצ'אט/זום, אתה שולח לי את האפיון של המערכת שאתה צריך שנבנה", 'לא הכוונה לקובץ אפיון מסודר וגדול בהכרח - הכוונה שתפרט מה בדיוק אתה צריך, באילו תנאים, תדירות, כל הפרטים שיש לך על מה שאתה מתכנן שנבנה.', 'סיכום כתוב של מה שסיכמנו, כדי ששנינו נעבוד מאותה תמונה.', ''],
+      ['שאלות', 'אשאל אותך כמה שאלות על האפיון, ובמידת הצורך, אשאל אותך על עוד התאמות לצרכי העסק שלך שלא נכתבו באפיון', '', 'תמונה מלאה של המערכת, כולל התאמות לעסק שלא נכתבו באפיון.', 'לענות על השאלות.'],
+      ['תכנון', 'אציג לך את התכנון שלי, עם הסבר איך בדיוק המערכת תעבוד, ומה יידרש ממך ← יהיו לך בקשות לשינויים ← נשנה, עד שאתה מאה אחוז עם התכנון.', '', "הסבר מפורט איך המערכת תעבוד. לפי הפרויקט, במסמך מסודר או בהסבר בצ'אט.", 'לעבור על התכנון ולבקש שינויים, עד שהוא מתאים לך במאה אחוז.'],
+      ['הצעת מחיר', 'סיימנו את שלב התכנון - אציג לך הצעת מחיר, והמחירים אצלי נמוכים ביחס למחירי השוק. אבל - המערכת שתקבל תהיה ברמה גבוהה.', '', 'הצעת מחיר לפרויקט שלך, אחרי שהתכנון סגור, כך שברור על מה משלמים.', 'לאשר את ההצעה.'],
+      ['מסירה', 'שלב הבא, אמסור לך את המערכת, עם הסבר מפורט על אופן התפעול שלה.', '', 'מערכת עובדת, והסבר על התפעול שלה בזום או בוואטסאפ, ולפעמים גם מסמך הסבר.', ''],
+      ['ליווי', 'אפשר לבקש שינויים, למשך 2 חודשים לאחר המסירה. ותיקונים גם אחרי זה, אני תמיד זמין.', '', 'חודשיים של בקשות לשינויים ותיקונים אחרי המסירה, כלולים במחיר.', '']
     ];
-    this._data = raw.map((s, i) => ({ i: i, title: s[0], text: s[1], note: s[2] }));
+    this._data = raw.map((s, i) => ({ i: i, title: s[0], text: s[1], note: s[2], gets: s[3], needs: s[4] }));
     return this._data;
   }
   // מיקום מרכז הנקודה של שלב i, באחוזים מימין: כל שלב תופס עמודה ברוחב שווה
@@ -93,6 +131,7 @@ class Component extends DCLogic {
     this.setState({ idx: to }, () => {
       if (focus && this.tabEls[to]) this.tabEls[to].focus();
       this.hop(from, to);
+      this.revealIllustration(to);
     });
   }
   // FLIP: הכדור כבר במקום החדש. מתחילים מההפרש בין המקומות וקופצים בקשת אל המקום החדש
@@ -115,6 +154,14 @@ class Component extends DCLogic {
       ], { duration: 520, easing: 'ease-out' });
     }
   }
+  // האיור של השלב החדש עולה ונכנס. כשהאנימציות כבויות הוא פשוט מופיע
+  revealIllustration(i) {
+    if (!this.motionOn()) return;
+    const panel = document.getElementById('pt-panel-' + i);
+    const ill = panel && panel.querySelector('.pt-ill svg');
+    if (!ill || !ill.animate) return;
+    ill.animate([{ opacity: 0, transform: 'translateY(10px) scale(.94)' }, { opacity: 1, transform: 'none' }], { duration: 380, easing: 'cubic-bezier(.22,1,.36,1)' });
+  }
   frameStage() {
     if (this.props.embedded) return { display: 'contents', minH: '0px', pad: '0px', bg: 'transparent', justify: 'stretch' };
     return { display: 'grid', minH: '100vh', pad: '40px', bg: '#13202E', justify: 'stretch' };
@@ -131,6 +178,9 @@ class Component extends DCLogic {
         text: s.text,
         note: s.note,
         hasNote: !!s.note,
+        gets: s.gets,
+        needs: s.needs,
+        hasNeeds: !!s.needs,
         tabId: 'pt-tab-' + s.i,
         panelId: 'pt-panel-' + s.i,
         active: s.i === idx,
@@ -138,7 +188,13 @@ class Component extends DCLogic {
         vis: s.i === idx ? 'visible' : 'hidden',
         cls: s.i === idx ? 'is-active' : (s.i < idx ? 'is-done' : ''),
         ref: (el) => { if (el) this.tabEls[s.i] = el; },
-        go: () => this.go(s.i, false)
+        go: () => this.go(s.i, false),
+        k0: s.i === 0,
+        k1: s.i === 1,
+        k2: s.i === 2,
+        k3: s.i === 3,
+        k4: s.i === 4,
+        k5: s.i === 5
       })),
       // הקו נמתח בין מרכז הנקודה הראשונה למרכז האחרונה, והמילוי מגיע עד השלב הנוכחי
       fill: n > 1 ? idx / (n - 1) : 0,
